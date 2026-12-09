@@ -120,11 +120,11 @@
                                 <span class="w-1.5 h-1.5 rounded-full bg-pl-neon"></span> Live Sync
                             </span>
                         </div>
-                        <h1 class="text-base sm:text-xl md:text-2xl font-black tracking-tight mt-0.5 truncate leading-tight text-white flex items-center gap-1.5">
+                        <h1 id="header-tournament-title" class="text-base sm:text-xl md:text-2xl font-black tracking-tight mt-0.5 truncate leading-tight text-white flex items-center gap-1.5">
                             Play it Forward
                             <span class="text-xs sm:text-sm font-semibold text-pl-neon hidden md:inline">• Tiyende Pamodzi</span>
                         </h1>
-                        <p class="text-[10px] sm:text-xs text-purple-200/80 font-medium truncate md:hidden">
+                        <p id="header-tournament-subtitle" class="text-[10px] sm:text-xs text-purple-200/80 font-medium truncate md:hidden">
                             Tiyende Pamodzi Tournament
                         </p>
                     </div>
@@ -174,12 +174,12 @@
                 <button onclick="switchTab('boys')" id="tab-btn-boys" class="tab-btn flex items-center gap-1.5 px-3 py-1.5 sm:px-4 sm:py-2 rounded-xl font-extrabold text-xs sm:text-sm transition whitespace-nowrap bg-pl-neon text-pl-purple shadow-md shadow-pl-neon/20 shrink-0">
                     <i class="fa-solid fa-futbol text-xs"></i>
                     <span>Boys</span>
-                    <span class="text-[10px] px-1.5 py-0.2 rounded bg-pl-purple/20 font-black">10 Teams</span>
+                    <span id="tab-count-boys" class="text-[10px] px-1.5 py-0.2 rounded bg-pl-purple/20 font-black">10 Teams</span>
                 </button>
                 <button onclick="switchTab('girls')" id="tab-btn-girls" class="tab-btn flex items-center gap-1.5 px-3 py-1.5 sm:px-4 sm:py-2 rounded-xl font-bold text-xs sm:text-sm transition whitespace-nowrap text-purple-200 hover:bg-white/10 shrink-0">
                     <i class="fa-solid fa-crown text-xs"></i>
                     <span>Girls</span>
-                    <span class="text-[10px] px-1.5 py-0.2 rounded bg-white/10 font-black">6 Teams</span>
+                    <span id="tab-count-girls" class="text-[10px] px-1.5 py-0.2 rounded bg-white/10 font-black">6 Teams</span>
                 </button>
                 <button onclick="switchTab('schedule')" id="tab-btn-schedule" class="tab-btn flex items-center gap-1.5 px-3 py-1.5 sm:px-4 sm:py-2 rounded-xl font-bold text-xs sm:text-sm transition whitespace-nowrap text-purple-200 hover:bg-white/10 shrink-0">
                     <i class="fa-solid fa-calendar-day text-xs"></i>
@@ -231,14 +231,8 @@
                     </div>
                     <div class="min-w-0">
                         <h2 class="text-sm sm:text-base font-extrabold text-slate-900 leading-tight">Boys Tournament</h2>
-                        <div class="flex items-center gap-1.5 flex-wrap text-[10px] sm:text-xs font-semibold text-slate-500 mt-0.5">
+                        <div id="boys-format-badges" class="flex items-center gap-1.5 flex-wrap text-[10px] sm:text-xs font-semibold text-slate-500 mt-0.5">
                             <span class="px-2 py-0.2 rounded bg-purple-100 text-pl-purple font-bold">10 Teams</span>
-                            <span>•</span>
-                            <span class="px-2 py-0.2 rounded bg-blue-100 text-blue-800 font-bold">2 Groups of 5</span>
-                            <span>•</span>
-                            <span class="px-2 py-0.2 rounded bg-emerald-100 text-emerald-800 font-bold">2 Games / Team</span>
-                            <span>•</span>
-                            <span class="text-pl-purple font-extrabold">Top 2 to SF</span>
                         </div>
                     </div>
                 </div>
@@ -252,92 +246,8 @@
                 </div>
             </div>
 
-            <!-- Group 1 & 2 Grid -->
-            <div class="grid grid-cols-1 lg:grid-cols-2 gap-4 sm:gap-6">
-                <!-- Group 1 Card -->
-                <div class="bg-white rounded-xl sm:rounded-2xl shadow-2xs border border-pl-border overflow-hidden flex flex-col print-break">
-                    <div class="pl-gradient text-white px-3.5 py-2.5 sm:px-4 sm:py-3 flex items-center justify-between border-b border-white/10">
-                        <div class="flex items-center gap-2">
-                            <span class="w-2.5 h-2.5 rounded-full bg-pl-neon"></span>
-                            <h3 class="font-black text-xs sm:text-sm tracking-wider uppercase">Boys Group 1</h3>
-                        </div>
-                        <span class="text-[10px] bg-white/10 text-pl-neon border border-pl-neon/30 px-2 py-0.5 rounded font-extrabold uppercase">
-                            Top 2 Qualify
-                        </span>
-                    </div>
-
-                    <!-- Standings Table -->
-                    <div class="overflow-x-auto">
-                        <table class="w-full text-left border-collapse text-xs">
-                            <thead>
-                                <tr class="bg-slate-50 border-b border-slate-200 text-[10px] font-black text-slate-500 uppercase tracking-wider">
-                                    <th class="py-2 pl-3 pr-1 w-6">#</th>
-                                    <th class="py-2 px-2">Team</th>
-                                    <th class="py-2 px-1 text-center w-7">P</th>
-                                    <th class="py-2 px-1 text-center w-7">W</th>
-                                    <th class="py-2 px-1 text-center w-7">D</th>
-                                    <th class="py-2 px-1 text-center w-7">L</th>
-                                    <th class="py-2 px-1 text-center w-10 hidden sm:table-cell">GF:GA</th>
-                                    <th class="py-2 px-1 text-center w-8">GD</th>
-                                    <th class="py-2 pr-3 pl-1 text-center w-9 font-black text-pl-purple">PTS</th>
-                                </tr>
-                            </thead>
-                            <tbody id="boys-g1-standings" class="divide-y divide-slate-100 font-medium"></tbody>
-                        </table>
-                    </div>
-
-                    <!-- Fixtures -->
-                    <div class="p-2.5 sm:p-3.5 bg-slate-50/80 border-t border-slate-200 flex-1">
-                        <div class="flex items-center justify-between mb-2">
-                            <span class="text-[10px] font-black uppercase tracking-wider text-slate-500">Fixtures</span>
-                            <span id="boys-g1-games-badge" class="text-[10px] font-bold text-slate-400"></span>
-                        </div>
-                        <div id="boys-g1-fixtures" class="space-y-1.5"></div>
-                    </div>
-                </div>
-
-                <!-- Group 2 Card -->
-                <div class="bg-white rounded-xl sm:rounded-2xl shadow-2xs border border-pl-border overflow-hidden flex flex-col print-break">
-                    <div class="pl-gradient text-white px-3.5 py-2.5 sm:px-4 sm:py-3 flex items-center justify-between border-b border-white/10">
-                        <div class="flex items-center gap-2">
-                            <span class="w-2.5 h-2.5 rounded-full bg-pl-cyan"></span>
-                            <h3 class="font-black text-xs sm:text-sm tracking-wider uppercase">Boys Group 2</h3>
-                        </div>
-                        <span class="text-[10px] bg-white/10 text-pl-cyan border border-pl-cyan/30 px-2 py-0.5 rounded font-extrabold uppercase">
-                            Top 2 Qualify
-                        </span>
-                    </div>
-
-                    <!-- Standings Table -->
-                    <div class="overflow-x-auto">
-                        <table class="w-full text-left border-collapse text-xs">
-                            <thead>
-                                <tr class="bg-slate-50 border-b border-slate-200 text-[10px] font-black text-slate-500 uppercase tracking-wider">
-                                    <th class="py-2 pl-3 pr-1 w-6">#</th>
-                                    <th class="py-2 px-2">Team</th>
-                                    <th class="py-2 px-1 text-center w-7">P</th>
-                                    <th class="py-2 px-1 text-center w-7">W</th>
-                                    <th class="py-2 px-1 text-center w-7">D</th>
-                                    <th class="py-2 px-1 text-center w-7">L</th>
-                                    <th class="py-2 px-1 text-center w-10 hidden sm:table-cell">GF:GA</th>
-                                    <th class="py-2 px-1 text-center w-8">GD</th>
-                                    <th class="py-2 pr-3 pl-1 text-center w-9 font-black text-pl-purple">PTS</th>
-                                </tr>
-                            </thead>
-                            <tbody id="boys-g2-standings" class="divide-y divide-slate-100 font-medium"></tbody>
-                        </table>
-                    </div>
-
-                    <!-- Fixtures -->
-                    <div class="p-2.5 sm:p-3.5 bg-slate-50/80 border-t border-slate-200 flex-1">
-                        <div class="flex items-center justify-between mb-2">
-                            <span class="text-[10px] font-black uppercase tracking-wider text-slate-500">Fixtures</span>
-                            <span id="boys-g2-games-badge" class="text-[10px] font-bold text-slate-400"></span>
-                        </div>
-                        <div id="boys-g2-fixtures" class="space-y-1.5"></div>
-                    </div>
-                </div>
-            </div>
+            <!-- Dynamic Boys Groups Container -->
+            <div id="boys-groups-container" class="grid grid-cols-1 lg:grid-cols-2 gap-4 sm:gap-6"></div>
 
             <!-- Boys Knockout Bracket -->
             <div class="bg-white rounded-xl sm:rounded-2xl shadow-2xs border border-pl-border overflow-hidden print-break">
@@ -369,14 +279,8 @@
                     </div>
                     <div class="min-w-0">
                         <h2 class="text-sm sm:text-base font-extrabold text-slate-900 leading-tight">Girls Tournament</h2>
-                        <div class="flex items-center gap-1.5 flex-wrap text-[10px] sm:text-xs font-semibold text-slate-500 mt-0.5">
+                        <div id="girls-format-badges" class="flex items-center gap-1.5 flex-wrap text-[10px] sm:text-xs font-semibold text-slate-500 mt-0.5">
                             <span class="px-2 py-0.2 rounded bg-purple-100 text-pl-purple font-bold">6 Teams</span>
-                            <span>•</span>
-                            <span class="px-2 py-0.2 rounded bg-purple-50 text-purple-700 font-bold">Single League</span>
-                            <span>•</span>
-                            <span class="px-2 py-0.2 rounded bg-emerald-100 text-emerald-800 font-bold">2 Games / Team</span>
-                            <span>•</span>
-                            <span class="text-pl-purple font-extrabold">Top 4 to SF</span>
                         </div>
                     </div>
                 </div>
@@ -390,52 +294,8 @@
                 </div>
             </div>
 
-            <!-- Standings & Fixtures Grid -->
-            <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-6">
-                <!-- Standings Table -->
-                <div class="lg:col-span-7 bg-white rounded-xl sm:rounded-2xl shadow-2xs border border-pl-border overflow-hidden flex flex-col print-break">
-                    <div class="pl-gradient text-white px-3.5 py-2.5 sm:px-4 sm:py-3 flex items-center justify-between border-b border-white/10">
-                        <div class="flex items-center gap-2">
-                            <i class="fa-solid fa-list-ol text-pl-neon text-xs"></i>
-                            <h3 class="font-black text-xs sm:text-sm tracking-wider uppercase">Girls Standings</h3>
-                        </div>
-                        <span class="text-[10px] bg-white/10 text-pl-neon border border-pl-neon/30 px-2 py-0.5 rounded font-extrabold uppercase">
-                            Top 4 to Semi-Finals
-                        </span>
-                    </div>
-
-                    <div class="overflow-x-auto flex-1">
-                        <table class="w-full text-left border-collapse text-xs">
-                            <thead>
-                                <tr class="bg-slate-50 border-b border-slate-200 text-[10px] font-black text-slate-500 uppercase tracking-wider">
-                                    <th class="py-2 pl-3 pr-1 w-6">#</th>
-                                    <th class="py-2 px-2">Team</th>
-                                    <th class="py-2 px-1 text-center w-7">P</th>
-                                    <th class="py-2 px-1 text-center w-7">W</th>
-                                    <th class="py-2 px-1 text-center w-7">D</th>
-                                    <th class="py-2 px-1 text-center w-7">L</th>
-                                    <th class="py-2 px-1 text-center w-10 hidden sm:table-cell">GF:GA</th>
-                                    <th class="py-2 px-1 text-center w-8">GD</th>
-                                    <th class="py-2 pr-3 pl-1 text-center w-9 font-black text-pl-purple">PTS</th>
-                                </tr>
-                            </thead>
-                            <tbody id="girls-standings" class="divide-y divide-slate-100 font-medium"></tbody>
-                        </table>
-                    </div>
-                </div>
-
-                <!-- Fixtures -->
-                <div class="lg:col-span-5 bg-white rounded-xl sm:rounded-2xl shadow-2xs border border-pl-border overflow-hidden flex flex-col print-break">
-                    <div class="pl-gradient text-white px-3.5 py-2.5 sm:px-4 sm:py-3 flex items-center justify-between border-b border-white/10">
-                        <div class="flex items-center gap-2">
-                            <i class="fa-regular fa-futbol text-pl-cyan text-xs"></i>
-                            <h3 class="font-black text-xs sm:text-sm tracking-wider uppercase">Girls Fixtures</h3>
-                        </div>
-                        <span id="girls-games-badge" class="text-[10px] text-purple-200 font-bold"></span>
-                    </div>
-                    <div class="p-2.5 sm:p-3.5 bg-slate-50/80 flex-1 space-y-1.5" id="girls-fixtures"></div>
-                </div>
-            </div>
+            <!-- Dynamic Girls Groups Container -->
+            <div id="girls-groups-container" class="grid grid-cols-1 gap-4 sm:gap-6"></div>
 
             <!-- Girls Knockout Bracket -->
             <div class="bg-white rounded-xl sm:rounded-2xl shadow-2xs border border-pl-border overflow-hidden print-break">
@@ -465,7 +325,7 @@
                         <i class="fa-solid fa-calendar-check text-pl-purple"></i>
                         Pitch Match Schedule
                     </h2>
-                    <p class="text-[11px] sm:text-xs text-slate-500 mt-0.5">
+                    <p id="schedule-timing-summary" class="text-[11px] sm:text-xs text-slate-500 mt-0.5">
                         Chronological sequence for all matches
                     </p>
                 </div>
@@ -487,9 +347,33 @@
                 </div>
             </div>
 
+            <!-- Live Matchday Countdown Timer -->
+            <div class="bg-white rounded-xl sm:rounded-2xl p-3 sm:p-4 shadow-2xs border border-pl-border flex flex-wrap items-center justify-between gap-3 no-print">
+                <div class="flex items-center gap-3">
+                    <div class="w-9 h-9 rounded-xl bg-pl-purple text-pl-neon flex items-center justify-center text-sm shrink-0">
+                        <i class="fa-solid fa-stopwatch"></i>
+                    </div>
+                    <div>
+                        <span class="text-[10px] font-black uppercase tracking-wider text-slate-400">Match Clock</span>
+                        <div class="flex items-center gap-2">
+                            <span id="match-timer-display" class="font-display font-black text-xl sm:text-2xl text-pl-purple tracking-wider">15:00</span>
+                            <span id="match-timer-status" class="text-[10px] font-bold px-2 py-0.5 rounded bg-slate-100 text-slate-500 uppercase">Ready</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="admin-only flex items-center gap-1.5">
+                    <button onclick="toggleMatchTimer()" id="match-timer-toggle-btn" class="px-3 py-1.5 rounded-lg bg-pl-purple hover:bg-pl-dark text-white text-xs font-extrabold transition flex items-center gap-1.5">
+                        <i class="fa-solid fa-play text-pl-neon text-[10px]"></i> Start
+                    </button>
+                    <button onclick="resetMatchTimer()" class="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold transition flex items-center gap-1">
+                        <i class="fa-solid fa-rotate-left text-[10px]"></i> Reset
+                    </button>
+                </div>
+            </div>
+
             <div id="master-schedule-pdf-area" class="space-y-3">
                 <div class="hidden print:block mb-3 text-center">
-                    <h1 class="text-xl font-black">Play it Forward — Tiyende Pamodzi Tournament</h1>
+                    <h1 id="print-schedule-title" class="text-xl font-black">Play it Forward — Tiyende Pamodzi Tournament</h1>
                     <p class="text-xs text-slate-500">Official Master Pitch Schedule</p>
                 </div>
                 <div id="master-schedule-list" class="grid grid-cols-1 md:grid-cols-2 gap-3"></div>
@@ -498,61 +382,202 @@
 
         <!-- ==================== TAB 4: TEAMS & DRAW MANAGER ==================== -->
         <section id="tab-teams" class="hidden space-y-4 no-print">
+            <!-- Header & Quick Actions -->
             <div class="bg-white rounded-xl sm:rounded-2xl p-3 sm:p-4 shadow-2xs border border-pl-border flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
                 <div>
                     <h2 class="text-sm sm:text-base font-extrabold text-slate-900 flex items-center gap-2">
-                        <i class="fa-solid fa-users text-pl-purple"></i>
-                        Team Rosters & Group Draw
+                        <i class="fa-solid fa-sliders text-pl-purple"></i>
+                        Team Rosters, Group Draw & Match Rules
                     </h2>
                     <p class="text-[11px] sm:text-xs text-slate-500 mt-0.5">
-                        Rename teams, swap groups, or redraw fixtures
+                        Customize teams, groups, number of rounds, play time, and scoring
                     </p>
                 </div>
                 <div class="flex flex-wrap items-center gap-2">
-                    <button onclick="clearAllScoresOnly()" class="px-3 py-1.5 rounded-lg bg-rose-50 text-rose-700 hover:bg-rose-100 text-xs font-bold transition border border-rose-200">
+                    <button onclick="clearAllScoresOnly()" class="px-3 py-1.5 rounded-lg bg-amber-50 text-amber-800 hover:bg-amber-100 text-xs font-bold transition border border-amber-200">
                         <i class="fa-solid fa-eraser mr-1"></i> Clear Scores
                     </button>
-                    <button onclick="randomizeBoysGroupsEntirely()" class="px-3 py-1.5 rounded-lg bg-blue-50 text-blue-800 hover:bg-blue-100 text-xs font-bold transition border border-blue-200">
-                        <i class="fa-solid fa-dice mr-1"></i> Reshuffle Boys
-                    </button>
-                    <button onclick="shuffleAndRedraw('girls')" class="px-3 py-1.5 rounded-lg bg-purple-50 text-pl-purple hover:bg-purple-100 text-xs font-bold transition border border-purple-200">
-                        <i class="fa-solid fa-dice mr-1"></i> Reshuffle Girls
+                    <button onclick="clearAllTeamsAndMatches()" class="px-3 py-1.5 rounded-lg bg-rose-50 text-rose-700 hover:bg-rose-100 text-xs font-bold transition border border-rose-200">
+                        <i class="fa-solid fa-users-slash mr-1"></i> Clear Teams
                     </button>
                 </div>
             </div>
 
-            <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
-                <!-- Boys G1 -->
-                <div class="bg-white rounded-xl shadow-2xs border border-pl-border overflow-hidden">
-                    <div class="pl-gradient text-white px-3.5 py-2.5 flex items-center justify-between">
-                        <h3 class="font-extrabold text-xs flex items-center gap-1.5">
-                            <span class="w-2 h-2 rounded-full bg-pl-neon"></span> Boys G1
-                        </h3>
-                        <span class="text-[10px] text-purple-200">5 Teams</span>
+            <!-- Tournament & Play Time Settings -->
+            <div class="bg-white rounded-xl sm:rounded-2xl shadow-2xs border border-pl-border overflow-hidden">
+                <div class="pl-gradient text-white px-4 py-2.5 flex items-center justify-between">
+                    <h3 class="font-extrabold text-xs sm:text-sm flex items-center gap-2">
+                        <i class="fa-solid fa-clock text-pl-neon"></i> Tournament & Play Time Settings
+                    </h3>
+                    <span class="text-[10px] text-purple-200 font-semibold">Auto-updates schedule & clock</span>
+                </div>
+                <div class="p-3.5 sm:p-4 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+                    <div class="sm:col-span-2">
+                        <label class="block text-[10px] font-black uppercase text-slate-400 tracking-wider mb-1">Tournament Name</label>
+                        <input type="text" id="setting-title" onchange="updateGlobalSettings()" placeholder="Play it Forward — Tiyende Pamodzi Tournament"
+                            class="w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-xs font-bold text-slate-800 focus:outline-none focus:ring-2 focus:ring-pl-purple focus:bg-white" />
                     </div>
-                    <div id="editor-boys-g1" class="p-3 space-y-2"></div>
+                    <div>
+                        <label class="block text-[10px] font-black uppercase text-slate-400 tracking-wider mb-1">Kickoff Start Time</label>
+                        <input type="time" id="setting-start-time" onchange="updateGlobalSettings()"
+                            class="w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-xs font-bold text-slate-800 focus:outline-none focus:ring-2 focus:ring-pl-purple focus:bg-white" />
+                    </div>
+                    <div>
+                        <label class="block text-[10px] font-black uppercase text-slate-400 tracking-wider mb-1">Pitches / Fields</label>
+                        <select id="setting-pitches" onchange="updateGlobalSettings()"
+                            class="w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-xs font-bold text-slate-800 focus:outline-none focus:ring-2 focus:ring-pl-purple focus:bg-white">
+                            <option value="1">1 Pitch</option>
+                            <option value="2">2 Pitches</option>
+                            <option value="3">3 Pitches</option>
+                            <option value="4">4 Pitches</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-[10px] font-black uppercase text-slate-400 tracking-wider mb-1">Play Time (mins / match)</label>
+                        <input type="number" id="setting-play-time" min="1" max="120" onchange="updateGlobalSettings()"
+                            class="w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-xs font-bold text-slate-800 focus:outline-none focus:ring-2 focus:ring-pl-purple focus:bg-white" />
+                    </div>
+                    <div>
+                        <label class="block text-[10px] font-black uppercase text-slate-400 tracking-wider mb-1">Break / Changeover (mins)</label>
+                        <input type="number" id="setting-break-time" min="0" max="60" onchange="updateGlobalSettings()"
+                            class="w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-xs font-bold text-slate-800 focus:outline-none focus:ring-2 focus:ring-pl-purple focus:bg-white" />
+                    </div>
+                    <div class="sm:col-span-2 grid grid-cols-3 gap-2">
+                        <div>
+                            <label class="block text-[10px] font-black uppercase text-slate-400 tracking-wider mb-1">Win Pts</label>
+                            <input type="number" id="setting-pts-win" min="1" max="10" onchange="updateGlobalSettings()"
+                                class="w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-xs font-bold text-slate-800 text-center" />
+                        </div>
+                        <div>
+                            <label class="block text-[10px] font-black uppercase text-slate-400 tracking-wider mb-1">Draw Pts</label>
+                            <input type="number" id="setting-pts-draw" min="0" max="10" onchange="updateGlobalSettings()"
+                                class="w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-xs font-bold text-slate-800 text-center" />
+                        </div>
+                        <div>
+                            <label class="block text-[10px] font-black uppercase text-slate-400 tracking-wider mb-1">Loss Pts</label>
+                            <input type="number" id="setting-pts-loss" min="0" max="10" onchange="updateGlobalSettings()"
+                                class="w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-xs font-bold text-slate-800 text-center" />
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Boys & Girls Division Draw & Rosters -->
+            <div class="grid grid-cols-1 xl:grid-cols-2 gap-4">
+                <!-- BOYS ROSTER & DRAW -->
+                <div class="bg-white rounded-xl sm:rounded-2xl shadow-2xs border border-pl-border overflow-hidden flex flex-col">
+                    <div class="pl-gradient text-white px-4 py-3 flex flex-wrap items-center justify-between gap-2">
+                        <div class="flex items-center gap-2">
+                            <i class="fa-solid fa-shield-halved text-pl-neon"></i>
+                            <h3 class="font-black text-xs sm:text-sm uppercase tracking-wider">Boys Roster & Draw</h3>
+                        </div>
+                        <div class="flex items-center gap-1.5">
+                            <button onclick="randomizeDivisionGroups('boys')" class="px-2.5 py-1 rounded-lg bg-white/15 hover:bg-white/25 text-white text-[11px] font-bold transition flex items-center gap-1">
+                                <i class="fa-solid fa-dice text-pl-neon text-[10px]"></i> Randomize Groups
+                            </button>
+                            <button onclick="shuffleAndRedraw('boys')" class="px-2.5 py-1 rounded-lg pl-neon-gradient text-pl-purple text-[11px] font-extrabold transition flex items-center gap-1">
+                                <i class="fa-solid fa-shuffle text-[10px]"></i> Redraw
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Boys Format Controls -->
+                    <div class="p-3 bg-slate-50 border-b border-slate-200 grid grid-cols-2 sm:grid-cols-4 gap-2">
+                        <div>
+                            <label class="block text-[9px] font-black uppercase text-slate-400 mb-0.5">Groups</label>
+                            <select id="boys-groups-count" onchange="updateDivisionSettings('boys')" class="w-full rounded-lg border border-slate-200 bg-white px-2 py-1.5 text-xs font-bold text-slate-800">
+                                <option value="1">1 Group (League)</option>
+                                <option value="2">2 Groups</option>
+                                <option value="3">3 Groups</option>
+                                <option value="4">4 Groups</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-[9px] font-black uppercase text-slate-400 mb-0.5">Draw Format</label>
+                            <select id="boys-format" onchange="updateDivisionSettings('boys')" class="w-full rounded-lg border border-slate-200 bg-white px-2 py-1.5 text-xs font-bold text-slate-800">
+                                <option value="games_per_team">Games / Team</option>
+                                <option value="round_robin">Full Round-Robin</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label id="boys-rounds-label" class="block text-[9px] font-black uppercase text-slate-400 mb-0.5">Rounds / Games</label>
+                            <input type="number" id="boys-rounds" min="1" max="15" onchange="updateDivisionSettings('boys')" class="w-full rounded-lg border border-slate-200 bg-white px-2 py-1.5 text-xs font-bold text-slate-800" />
+                        </div>
+                        <div>
+                            <label class="block text-[9px] font-black uppercase text-slate-400 mb-0.5">Qualify / Grp</label>
+                            <input type="number" id="boys-qualify" min="1" max="8" onchange="updateDivisionSettings('boys')" class="w-full rounded-lg border border-slate-200 bg-white px-2 py-1.5 text-xs font-bold text-slate-800" />
+                        </div>
+                    </div>
+
+                    <!-- Add Boys Team -->
+                    <div class="p-3 border-b border-slate-100 flex items-center gap-2">
+                        <input type="text" id="add-boys-team-name" placeholder="New boys team name..." onkeydown="if(event.key==='Enter'){event.preventDefault();addTeam('boys');}"
+                            class="flex-1 rounded-xl border border-slate-200 bg-slate-50 px-3 py-1.5 text-xs font-bold text-slate-800 focus:outline-none focus:ring-2 focus:ring-pl-purple focus:bg-white" />
+                        <select id="add-boys-team-group" class="rounded-xl border border-slate-200 bg-slate-50 px-2.5 py-1.5 text-xs font-bold text-slate-700"></select>
+                        <button onclick="addTeam('boys')" class="px-3 py-1.5 rounded-xl bg-pl-purple hover:bg-pl-dark text-white text-xs font-extrabold transition shrink-0 flex items-center gap-1">
+                            <i class="fa-solid fa-plus text-pl-neon text-[10px]"></i> Add
+                        </button>
+                    </div>
+
+                    <div id="editor-boys-groups" class="p-3 space-y-3 flex-1"></div>
                 </div>
 
-                <!-- Boys G2 -->
-                <div class="bg-white rounded-xl shadow-2xs border border-pl-border overflow-hidden">
-                    <div class="pl-gradient text-white px-3.5 py-2.5 flex items-center justify-between">
-                        <h3 class="font-extrabold text-xs flex items-center gap-1.5">
-                            <span class="w-2 h-2 rounded-full bg-pl-cyan"></span> Boys G2
-                        </h3>
-                        <span class="text-[10px] text-purple-200">5 Teams</span>
+                <!-- GIRLS ROSTER & DRAW -->
+                <div class="bg-white rounded-xl sm:rounded-2xl shadow-2xs border border-pl-border overflow-hidden flex flex-col">
+                    <div class="pl-gradient text-white px-4 py-3 flex flex-wrap items-center justify-between gap-2">
+                        <div class="flex items-center gap-2">
+                            <i class="fa-solid fa-crown text-pl-pink"></i>
+                            <h3 class="font-black text-xs sm:text-sm uppercase tracking-wider">Girls Roster & Draw</h3>
+                        </div>
+                        <div class="flex items-center gap-1.5">
+                            <button onclick="randomizeDivisionGroups('girls')" class="px-2.5 py-1 rounded-lg bg-white/15 hover:bg-white/25 text-white text-[11px] font-bold transition flex items-center gap-1">
+                                <i class="fa-solid fa-dice text-pl-neon text-[10px]"></i> Randomize Groups
+                            </button>
+                            <button onclick="shuffleAndRedraw('girls')" class="px-2.5 py-1 rounded-lg pl-neon-gradient text-pl-purple text-[11px] font-extrabold transition flex items-center gap-1">
+                                <i class="fa-solid fa-shuffle text-[10px]"></i> Redraw
+                            </button>
+                        </div>
                     </div>
-                    <div id="editor-boys-g2" class="p-3 space-y-2"></div>
-                </div>
 
-                <!-- Girls -->
-                <div class="bg-white rounded-xl shadow-2xs border border-pl-border overflow-hidden">
-                    <div class="pl-gradient text-white px-3.5 py-2.5 flex items-center justify-between">
-                        <h3 class="font-extrabold text-xs flex items-center gap-1.5">
-                            <span class="w-2 h-2 rounded-full bg-pl-pink"></span> Girls
-                        </h3>
-                        <span class="text-[10px] text-purple-200">6 Teams</span>
+                    <!-- Girls Format Controls -->
+                    <div class="p-3 bg-slate-50 border-b border-slate-200 grid grid-cols-2 sm:grid-cols-4 gap-2">
+                        <div>
+                            <label class="block text-[9px] font-black uppercase text-slate-400 mb-0.5">Groups</label>
+                            <select id="girls-groups-count" onchange="updateDivisionSettings('girls')" class="w-full rounded-lg border border-slate-200 bg-white px-2 py-1.5 text-xs font-bold text-slate-800">
+                                <option value="1">1 Group (League)</option>
+                                <option value="2">2 Groups</option>
+                                <option value="3">3 Groups</option>
+                                <option value="4">4 Groups</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-[9px] font-black uppercase text-slate-400 mb-0.5">Draw Format</label>
+                            <select id="girls-format" onchange="updateDivisionSettings('girls')" class="w-full rounded-lg border border-slate-200 bg-white px-2 py-1.5 text-xs font-bold text-slate-800">
+                                <option value="games_per_team">Games / Team</option>
+                                <option value="round_robin">Full Round-Robin</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label id="girls-rounds-label" class="block text-[9px] font-black uppercase text-slate-400 mb-0.5">Rounds / Games</label>
+                            <input type="number" id="girls-rounds" min="1" max="15" onchange="updateDivisionSettings('girls')" class="w-full rounded-lg border border-slate-200 bg-white px-2 py-1.5 text-xs font-bold text-slate-800" />
+                        </div>
+                        <div>
+                            <label class="block text-[9px] font-black uppercase text-slate-400 mb-0.5">Qualify / Grp</label>
+                            <input type="number" id="girls-qualify" min="1" max="8" onchange="updateDivisionSettings('girls')" class="w-full rounded-lg border border-slate-200 bg-white px-2 py-1.5 text-xs font-bold text-slate-800" />
+                        </div>
                     </div>
-                    <div id="editor-girls" class="p-3 space-y-2"></div>
+
+                    <!-- Add Girls Team -->
+                    <div class="p-3 border-b border-slate-100 flex items-center gap-2">
+                        <input type="text" id="add-girls-team-name" placeholder="New girls team name..." onkeydown="if(event.key==='Enter'){event.preventDefault();addTeam('girls');}"
+                            class="flex-1 rounded-xl border border-slate-200 bg-slate-50 px-3 py-1.5 text-xs font-bold text-slate-800 focus:outline-none focus:ring-2 focus:ring-pl-purple focus:bg-white" />
+                        <select id="add-girls-team-group" class="rounded-xl border border-slate-200 bg-slate-50 px-2.5 py-1.5 text-xs font-bold text-slate-700"></select>
+                        <button onclick="addTeam('girls')" class="px-3 py-1.5 rounded-xl bg-pl-purple hover:bg-pl-dark text-white text-xs font-extrabold transition shrink-0 flex items-center gap-1">
+                            <i class="fa-solid fa-plus text-pl-neon text-[10px]"></i> Add
+                        </button>
+                    </div>
+
+                    <div id="editor-girls-groups" class="p-3 space-y-3 flex-1"></div>
                 </div>
             </div>
         </section>
@@ -673,7 +698,7 @@
             </div>
             <h3 class="text-base font-black text-slate-900">Reset Tournament?</h3>
             <p class="text-xs text-slate-600 mt-1">
-                Restores original team rosters and clears all entered scores.
+                Clears all teams, fixtures, and scores, and restores default rules.
             </p>
             <div class="flex justify-end gap-2 mt-5">
                 <button onclick="closeConfirmModal()" class="px-4 py-2 rounded-xl bg-slate-100 text-slate-700 text-xs font-bold">Cancel</button>
@@ -698,7 +723,45 @@
         let isSyncing = false;
         let saveTimeout = null;
 
-        let state = INITIAL_SERVER_STATE || loadLocalState();
+        const DEFAULT_SETTINGS = {
+            title: 'Play it Forward — Tiyende Pamodzi Tournament',
+            startTime: '09:00',
+            playTimeMinutes: 15,
+            breakTimeMinutes: 5,
+            pitches: 1,
+            pointsWin: 3,
+            pointsDraw: 1,
+            pointsLoss: 0,
+            boys: { groupsCount: 2, format: 'games_per_team', rounds: 2, qualifyPerGroup: 2 },
+            girls: { groupsCount: 1, format: 'games_per_team', rounds: 2, qualifyPerGroup: 4 }
+        };
+
+        function normalizeState(raw) {
+            const s = raw || {};
+            const cfg = s.settings || {};
+            s.settings = {
+                title: cfg.title || DEFAULT_SETTINGS.title,
+                startTime: cfg.startTime || DEFAULT_SETTINGS.startTime,
+                playTimeMinutes: Math.max(1, parseInt(cfg.playTimeMinutes ?? DEFAULT_SETTINGS.playTimeMinutes, 10) || 15),
+                breakTimeMinutes: Math.max(0, parseInt(cfg.breakTimeMinutes ?? DEFAULT_SETTINGS.breakTimeMinutes, 10) || 0),
+                pitches: Math.min(4, Math.max(1, parseInt(cfg.pitches ?? DEFAULT_SETTINGS.pitches, 10) || 1)),
+                pointsWin: parseInt(cfg.pointsWin ?? DEFAULT_SETTINGS.pointsWin, 10) || 3,
+                pointsDraw: parseInt(cfg.pointsDraw ?? DEFAULT_SETTINGS.pointsDraw, 10) || 1,
+                pointsLoss: parseInt(cfg.pointsLoss ?? DEFAULT_SETTINGS.pointsLoss, 10) || 0,
+                boys: { ...DEFAULT_SETTINGS.boys, ...(cfg.boys || {}) },
+                girls: { ...DEFAULT_SETTINGS.girls, ...(cfg.girls || {}) }
+            };
+            s.boysTeams = Array.isArray(s.boysTeams) ? s.boysTeams : [];
+            s.girlsTeams = Array.isArray(s.girlsTeams) ? s.girlsTeams : [];
+            s.boysMatches = Array.isArray(s.boysMatches) ? s.boysMatches : [];
+            s.girlsMatches = Array.isArray(s.girlsMatches) ? s.girlsMatches : [];
+            return s;
+        }
+
+        let state = normalizeState(INITIAL_SERVER_STATE || loadLocalState());
+        let timerInterval = null;
+        let timerRunning = false;
+        let timerRemainingSeconds = (state.settings?.playTimeMinutes || 15) * 60;
 
         function loadLocalState() {
             try {
@@ -767,8 +830,8 @@
                         const newSerialized = JSON.stringify(data.state);
                         const currentSerialized = JSON.stringify(state);
                         if (newSerialized !== currentSerialized) {
-                            state = data.state;
-                            try { localStorage.setItem(STORAGE_KEY, newSerialized); } catch (e) {}
+                            state = normalizeState(data.state);
+                            try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
                             renderAll();
                         }
                         setSyncBadge('synced');
@@ -994,12 +1057,16 @@
                     home.GD = home.GF - home.GA;
                     away.GD = away.GF - away.GA;
 
+                    const ptsWin = state.settings?.pointsWin ?? 3;
+                    const ptsDraw = state.settings?.pointsDraw ?? 1;
+                    const ptsLoss = state.settings?.pointsLoss ?? 0;
+
                     if (hs > as) {
-                        home.W += 1; home.PTS += 3; away.L += 1;
+                        home.W += 1; home.PTS += ptsWin; away.L += 1; away.PTS += ptsLoss;
                     } else if (hs < as) {
-                        away.W += 1; away.PTS += 3; home.L += 1;
+                        away.W += 1; away.PTS += ptsWin; home.L += 1; home.PTS += ptsLoss;
                     } else {
-                        home.D += 1; away.D += 1; home.PTS += 1; away.PTS += 1;
+                        home.D += 1; away.D += 1; home.PTS += ptsDraw; away.PTS += ptsDraw;
                     }
                 }
             });
@@ -1015,6 +1082,17 @@
         function renderStandingsTable(tbodyId, standings, qualifyCount) {
             const tbody = document.getElementById(tbodyId);
             if (!tbody) return;
+
+            if (standings.length === 0) {
+                tbody.innerHTML = `
+                    <tr>
+                        <td colspan="9" class="py-6 px-3 text-center text-xs text-slate-400 italic">
+                            No teams added yet. Unlock Admin &rarr; Draw &amp; Teams to add teams.
+                        </td>
+                    </tr>
+                `;
+                return;
+            }
 
             tbody.innerHTML = standings.map((team, index) => {
                 const pos = index + 1;
@@ -1059,6 +1137,15 @@
             const completedCount = matches.filter(m => m.status === 'completed').length;
             const badge = document.getElementById(badgeId);
             if (badge) badge.textContent = `${completedCount}/${matches.length} Done`;
+
+            if (matches.length === 0) {
+                container.innerHTML = `
+                    <div class="bg-white rounded-lg p-4 text-center text-xs text-slate-400 border border-dashed border-slate-200">
+                        No fixtures yet. Add teams and draw matches in Draw &amp; Teams.
+                    </div>
+                `;
+                return;
+            }
 
             container.innerHTML = matches.map((m, idx) => {
                 const home = getTeamById(division, m.homeId);
@@ -1207,8 +1294,9 @@
             const ko = division === 'boys' ? state.boysKnockout : state.girlsKnockout;
             const allTeams = division === 'boys' ? state.boysTeams : state.girlsTeams;
 
+            const groupsCount = getGroupCodes(division).length;
             let sf1HomePlaceholder, sf1AwayPlaceholder, sf2HomePlaceholder, sf2AwayPlaceholder;
-            if (division === 'boys') {
+            if (groupsCount === 2) {
                 sf1HomePlaceholder = { id: null, name: '1st G1', tag: '1st G1' };
                 sf1AwayPlaceholder = { id: null, name: '2nd G2', tag: '2nd G2' };
                 sf2HomePlaceholder = { id: null, name: '1st G2', tag: '1st G2' };
@@ -1329,22 +1417,37 @@
 
         function seedKnockoutFromStandings(division) {
             if (!isAdmin) return;
-            if (division === 'boys') {
-                const g1 = calculateStandings('boys', 'G1');
-                const g2 = calculateStandings('boys', 'G2');
-                state.boysKnockout.sf1.customHomeId = g1[0]?.id || null;
-                state.boysKnockout.sf1.customAwayId = g2[1]?.id || null;
-                state.boysKnockout.sf2.customHomeId = g2[0]?.id || null;
-                state.boysKnockout.sf2.customAwayId = g1[1]?.id || null;
-                showToast('Boys Semi-Finals seeded');
+            const divCfg = state.settings[division];
+            const groups = getGroupCodes(division);
+            const ko = division === 'boys' ? state.boysKnockout : state.girlsKnockout;
+
+            if (groups.length === 1) {
+                const table = calculateStandings(division, groups[0]);
+                ko.sf1.customHomeId = table[0]?.id || null;
+                ko.sf1.customAwayId = table[3]?.id || null;
+                ko.sf2.customHomeId = table[1]?.id || null;
+                ko.sf2.customAwayId = table[2]?.id || null;
+            } else if (groups.length === 2) {
+                const g1 = calculateStandings(division, groups[0]);
+                const g2 = calculateStandings(division, groups[1]);
+                ko.sf1.customHomeId = g1[0]?.id || null;
+                ko.sf1.customAwayId = g2[1]?.id || null;
+                ko.sf2.customHomeId = g2[0]?.id || null;
+                ko.sf2.customAwayId = g1[1]?.id || null;
             } else {
-                const table = calculateStandings('girls', 'G1');
-                state.girlsKnockout.sf1.customHomeId = table[0]?.id || null;
-                state.girlsKnockout.sf1.customAwayId = table[3]?.id || null;
-                state.girlsKnockout.sf2.customHomeId = table[1]?.id || null;
-                state.girlsKnockout.sf2.customAwayId = table[2]?.id || null;
-                showToast('Girls Semi-Finals seeded');
+                const qualifiers = [];
+                groups.forEach(g => {
+                    const stand = calculateStandings(division, g);
+                    qualifiers.push(...stand.slice(0, divCfg.qualifyPerGroup || 1));
+                });
+                qualifiers.sort((a, b) => (b.PTS - a.PTS) || (b.GD - a.GD) || (b.GF - a.GF) || (a.seed - b.seed));
+                ko.sf1.customHomeId = qualifiers[0]?.id || null;
+                ko.sf1.customAwayId = qualifiers[3]?.id || null;
+                ko.sf2.customHomeId = qualifiers[1]?.id || null;
+                ko.sf2.customAwayId = qualifiers[2]?.id || null;
             }
+
+            showToast(`${division === 'boys' ? 'Boys' : 'Girls'} Semi-Finals seeded`);
             saveState();
             renderKnockoutStage(division);
             updateHeaderProgressAndChampions();
@@ -1372,9 +1475,13 @@
         }
 
         function refreshStandingsAndKnockouts() {
-            renderStandingsTable('boys-g1-standings', calculateStandings('boys', 'G1'), 2);
-            renderStandingsTable('boys-g2-standings', calculateStandings('boys', 'G2'), 2);
-            renderStandingsTable('girls-standings', calculateStandings('girls', 'G1'), 4);
+            ['boys', 'girls'].forEach(division => {
+                const groups = getGroupCodes(division);
+                const qualify = state.settings[division].qualifyPerGroup || 2;
+                groups.forEach(g => {
+                    renderStandingsTable(`${division}-${g}-standings`, calculateStandings(division, g), qualify);
+                });
+            });
 
             const activeEl = document.activeElement;
             const isTyping = activeEl && (activeEl.closest('#boys-knockout-container') || activeEl.closest('#girls-knockout-container'));
@@ -1436,26 +1543,205 @@
             return getKnockoutResult(ko.final, finHome, finAway).winner;
         }
 
+        function getGroupCodes(division) {
+            const count = Math.min(4, Math.max(1, parseInt(state.settings?.[division]?.groupsCount || 1, 10)));
+            return Array.from({ length: count }, (_, i) => `G${i + 1}`);
+        }
+
+        function formatMinutesToTime(totalMinutes) {
+            const minsInDay = ((totalMinutes % 1440) + 1440) % 1440;
+            const h = Math.floor(minsInDay / 60);
+            const m = minsInDay % 60;
+            return `${String(h).padStart(2, '0')}:${String(m).padStart(2, '0')}`;
+        }
+
+        function parseTimeToMinutes(timeStr) {
+            const parts = String(timeStr || '09:00').split(':');
+            const h = parseInt(parts[0], 10);
+            const m = parseInt(parts[1], 10);
+            return (isNaN(h) ? 9 : h) * 60 + (isNaN(m) ? 0 : m);
+        }
+
+        function renderHeaderAndBadges() {
+            const cfg = state.settings;
+            const titleText = cfg.title || DEFAULT_SETTINGS.title;
+            document.title = titleText;
+
+            const h1 = document.getElementById('header-tournament-title');
+            if (h1) {
+                const parts = titleText.split('—');
+                if (parts.length > 1) {
+                    h1.innerHTML = `${escapeHtml(parts[0].trim())} <span class="text-xs sm:text-sm font-semibold text-pl-neon hidden md:inline">• ${escapeHtml(parts.slice(1).join('—').trim())}</span>`;
+                } else {
+                    h1.textContent = titleText;
+                }
+            }
+            const sub = document.getElementById('header-tournament-subtitle');
+            if (sub) sub.textContent = titleText;
+            const printTitle = document.getElementById('print-schedule-title');
+            if (printTitle) printTitle.textContent = titleText;
+
+            const boysTabCount = document.getElementById('tab-count-boys');
+            const girlsTabCount = document.getElementById('tab-count-girls');
+            if (boysTabCount) boysTabCount.textContent = `${state.boysTeams.length} Teams`;
+            if (girlsTabCount) girlsTabCount.textContent = `${state.girlsTeams.length} Teams`;
+
+            ['boys', 'girls'].forEach(division => {
+                const badgeBox = document.getElementById(`${division}-format-badges`);
+                if (!badgeBox) return;
+                const teams = division === 'boys' ? state.boysTeams : state.girlsTeams;
+                const divCfg = cfg[division];
+                const gLabel = divCfg.groupsCount === 1 ? 'Single League' : `${divCfg.groupsCount} Groups`;
+                const fLabel = divCfg.format === 'round_robin'
+                    ? `${divCfg.rounds}x Round-Robin`
+                    : `${divCfg.rounds} Game${divCfg.rounds > 1 ? 's' : ''} / Team`;
+                const qLabel = divCfg.groupsCount === 1 ? `Top ${divCfg.qualifyPerGroup} to SF` : `Top ${divCfg.qualifyPerGroup} / Grp`;
+
+                badgeBox.innerHTML = `
+                    <span class="px-2 py-0.2 rounded bg-purple-100 text-pl-purple font-bold">${teams.length} Teams</span>
+                    <span>•</span>
+                    <span class="px-2 py-0.2 rounded bg-blue-100 text-blue-800 font-bold">${gLabel}</span>
+                    <span>•</span>
+                    <span class="px-2 py-0.2 rounded bg-emerald-100 text-emerald-800 font-bold">${fLabel}</span>
+                    <span>•</span>
+                    <span class="px-2 py-0.2 rounded bg-amber-100 text-amber-800 font-bold">${cfg.playTimeMinutes}m Play</span>
+                    <span>•</span>
+                    <span class="text-pl-purple font-extrabold">${qLabel}</span>
+                `;
+            });
+        }
+
+        function renderDivisionGroups(division) {
+            const container = document.getElementById(`${division}-groups-container`);
+            if (!container) return;
+
+            const groups = getGroupCodes(division);
+            const qualify = state.settings[division].qualifyPerGroup || 2;
+            const dotColors = ['bg-pl-neon', 'bg-pl-cyan', 'bg-pl-pink', 'bg-amber-400'];
+            const tagColors = [
+                'text-pl-neon border-pl-neon/30',
+                'text-pl-cyan border-pl-cyan/30',
+                'text-pink-300 border-pink-300/30',
+                'text-amber-300 border-amber-300/30'
+            ];
+
+            container.className = groups.length === 1
+                ? 'grid grid-cols-1 gap-4 sm:gap-6'
+                : 'grid grid-cols-1 lg:grid-cols-2 gap-4 sm:gap-6';
+
+            const divTitle = division === 'boys' ? 'Boys' : 'Girls';
+
+            container.innerHTML = groups.map((g, idx) => {
+                const groupLabel = groups.length === 1 ? `${divTitle} League` : `${divTitle} Group ${idx + 1}`;
+                const dotClass = dotColors[idx % dotColors.length];
+                const tagClass = tagColors[idx % tagColors.length];
+
+                return `
+                    <div class="bg-white rounded-xl sm:rounded-2xl shadow-2xs border border-pl-border overflow-hidden flex flex-col print-break">
+                        <div class="pl-gradient text-white px-3.5 py-2.5 sm:px-4 sm:py-3 flex items-center justify-between border-b border-white/10">
+                            <div class="flex items-center gap-2">
+                                <span class="w-2.5 h-2.5 rounded-full ${dotClass}"></span>
+                                <h3 class="font-black text-xs sm:text-sm tracking-wider uppercase">${groupLabel}</h3>
+                            </div>
+                            <span class="text-[10px] bg-white/10 ${tagClass} border px-2 py-0.5 rounded font-extrabold uppercase">
+                                Top ${qualify} Qualify
+                            </span>
+                        </div>
+
+                        <div class="overflow-x-auto">
+                            <table class="w-full text-left border-collapse text-xs">
+                                <thead>
+                                    <tr class="bg-slate-50 border-b border-slate-200 text-[10px] font-black text-slate-500 uppercase tracking-wider">
+                                        <th class="py-2 pl-3 pr-1 w-6">#</th>
+                                        <th class="py-2 px-2">Team</th>
+                                        <th class="py-2 px-1 text-center w-7">P</th>
+                                        <th class="py-2 px-1 text-center w-7">W</th>
+                                        <th class="py-2 px-1 text-center w-7">D</th>
+                                        <th class="py-2 px-1 text-center w-7">L</th>
+                                        <th class="py-2 px-1 text-center w-10 hidden sm:table-cell">GF:GA</th>
+                                        <th class="py-2 px-1 text-center w-8">GD</th>
+                                        <th class="py-2 pr-3 pl-1 text-center w-9 font-black text-pl-purple">PTS</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="${division}-${g}-standings" class="divide-y divide-slate-100 font-medium"></tbody>
+                            </table>
+                        </div>
+
+                        <div class="p-2.5 sm:p-3.5 bg-slate-50/80 border-t border-slate-200 flex-1">
+                            <div class="flex items-center justify-between mb-2">
+                                <span class="text-[10px] font-black uppercase tracking-wider text-slate-500">Fixtures</span>
+                                <span id="${division}-${g}-games-badge" class="text-[10px] font-bold text-slate-400"></span>
+                            </div>
+                            <div id="${division}-${g}-fixtures" class="space-y-1.5"></div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+
+            groups.forEach(g => {
+                renderGroupFixtures(`${division}-${g}-fixtures`, `${division}-${g}-games-badge`, division, g);
+            });
+        }
+
         function renderMasterSchedule() {
             const container = document.getElementById('master-schedule-list');
             if (!container) return;
 
+            const cfg = state.settings;
+            const summaryEl = document.getElementById('schedule-timing-summary');
+            if (summaryEl) {
+                summaryEl.textContent = `Kickoff ${cfg.startTime} • ${cfg.playTimeMinutes}m play + ${cfg.breakTimeMinutes}m break • ${cfg.pitches} Pitch${cfg.pitches > 1 ? 'es' : ''}`;
+            }
+
             const divFilter = document.getElementById('schedule-filter-division').value;
             const statusFilter = document.getElementById('schedule-filter-status').value;
 
-            const g1 = state.boysMatches.filter(m => m.group === 'G1').map((m, i) => ({ ...m, label: `Boys G1 (#${i + 1})`, badgeColor: 'bg-emerald-50 text-emerald-800 border-emerald-200' }));
-            const g2 = state.boysMatches.filter(m => m.group === 'G2').map((m, i) => ({ ...m, label: `Boys G2 (#${i + 1})`, badgeColor: 'bg-blue-50 text-blue-800 border-blue-200' }));
-            const girls = state.girlsMatches.map((m, i) => ({ ...m, label: `Girls (#${i + 1})`, badgeColor: 'bg-purple-50 text-purple-800 border-purple-200' }));
+            const queues = [];
+            const boysColors = ['bg-emerald-50 text-emerald-800 border-emerald-200', 'bg-blue-50 text-blue-800 border-blue-200', 'bg-cyan-50 text-cyan-800 border-cyan-200', 'bg-amber-50 text-amber-800 border-amber-200'];
+            getGroupCodes('boys').forEach((g, idx) => {
+                const list = state.boysMatches.filter(m => m.group === g).map((m, i) => ({
+                    ...m,
+                    label: `Boys ${g} (#${i + 1})`,
+                    badgeColor: boysColors[idx % boysColors.length]
+                }));
+                if (list.length) queues.push(list);
+            });
+
+            getGroupCodes('girls').forEach((g, idx) => {
+                const list = state.girlsMatches.filter(m => m.group === g).map((m, i) => ({
+                    ...m,
+                    label: getGroupCodes('girls').length === 1 ? `Girls (#${i + 1})` : `Girls ${g} (#${i + 1})`,
+                    badgeColor: 'bg-purple-50 text-purple-800 border-purple-200'
+                }));
+                if (list.length) queues.push(list);
+            });
 
             const combined = [];
-            const maxLen = Math.max(g1.length, g2.length, girls.length);
+            const maxLen = queues.reduce((mx, q) => Math.max(mx, q.length), 0);
             for (let i = 0; i < maxLen; i++) {
-                if (g1[i]) combined.push(g1[i]);
-                if (girls[i]) combined.push(girls[i]);
-                if (g2[i]) combined.push(g2[i]);
+                queues.forEach(q => {
+                    if (q[i]) combined.push(q[i]);
+                });
             }
 
-            const filtered = combined.filter(m => {
+            const startMin = parseTimeToMinutes(cfg.startTime);
+            const slotDuration = cfg.playTimeMinutes + cfg.breakTimeMinutes;
+            const pitches = Math.max(1, cfg.pitches || 1);
+
+            const scheduled = combined.map((m, globalIdx) => {
+                const slotIndex = Math.floor(globalIdx / pitches);
+                const pitchNum = (globalIdx % pitches) + 1;
+                const kickoffMin = startMin + slotIndex * slotDuration;
+                const endMin = kickoffMin + cfg.playTimeMinutes;
+                return {
+                    ...m,
+                    globalNumber: globalIdx + 1,
+                    pitchNum,
+                    timeWindow: `${formatMinutesToTime(kickoffMin)}–${formatMinutesToTime(endMin)}`
+                };
+            });
+
+            const filtered = scheduled.filter(m => {
                 if (divFilter !== 'all' && m.division !== divFilter) return false;
                 if (statusFilter !== 'all' && m.status !== statusFilter) return false;
                 return true;
@@ -1466,7 +1752,7 @@
                 return;
             }
 
-            container.innerHTML = filtered.map((m, idx) => {
+            container.innerHTML = filtered.map((m) => {
                 const home = getTeamById(m.division, m.homeId);
                 const away = getTeamById(m.division, m.awayId);
                 const hs = m.homeScore ?? '';
@@ -1495,12 +1781,18 @@
                     <div class="bg-white rounded-xl p-3 shadow-2xs border border-pl-border flex items-center justify-between gap-2">
                         <div class="flex items-center gap-2.5 min-w-0 flex-1">
                             <div class="w-7 h-7 rounded-lg bg-pl-purple text-pl-neon font-display font-black text-xs flex items-center justify-center shrink-0">
-                                ${idx + 1}
+                                ${m.globalNumber}
                             </div>
                             <div class="min-w-0 flex-1">
-                                <span class="text-[9px] font-black uppercase px-1.5 py-0.2 rounded border ${m.badgeColor} inline-block">
-                                    ${m.label}
-                                </span>
+                                <div class="flex items-center gap-1.5 flex-wrap">
+                                    <span class="text-[9px] font-black uppercase px-1.5 py-0.2 rounded border ${m.badgeColor} inline-block">
+                                        ${m.label}
+                                    </span>
+                                    <span class="text-[9px] font-bold text-slate-500">
+                                        <i class="fa-regular fa-clock text-[8px] mr-0.5"></i>${m.timeWindow}${pitches > 1 ? ` • P${m.pitchNum}` : ''}
+                                    </span>
+                                    ${m.round ? `<span class="text-[9px] font-bold text-slate-400">R${m.round}</span>` : ''}
+                                </div>
                                 <div class="flex items-center gap-1.5 text-xs sm:text-sm font-bold text-slate-900 truncate mt-0.5">
                                     <span class="truncate">${escapeHtml(home.name)}</span>
                                     <span class="text-[10px] text-slate-300">vs</span>
@@ -1521,10 +1813,11 @@
         function downloadPdfSchedule() {
             const printArea = document.getElementById('master-schedule-pdf-area').innerHTML;
             const originalBody = document.body.innerHTML;
+            const titleText = state.settings?.title || DEFAULT_SETTINGS.title;
 
             document.body.innerHTML = `
                 <div style="font-family: Outfit, sans-serif; padding: 20px; color: #1a001f;">
-                    <h1 style="font-size: 20px; font-weight: 900; margin-bottom: 2px;">Play it Forward — Tiyende Pamodzi Tournament</h1>
+                    <h1 style="font-size: 20px; font-weight: 900; margin-bottom: 2px;">${escapeHtml(titleText)}</h1>
                     <p style="font-size: 11px; color: #666; margin-bottom: 16px;">Official Master Pitch Schedule</p>
                     ${printArea}
                 </div>
@@ -1534,34 +1827,255 @@
             window.location.reload();
         }
 
+        function updateTimerDisplay() {
+            const display = document.getElementById('match-timer-display');
+            const statusEl = document.getElementById('match-timer-status');
+            const btn = document.getElementById('match-timer-toggle-btn');
+            if (!display) return;
+
+            const mins = Math.floor(timerRemainingSeconds / 60);
+            const secs = timerRemainingSeconds % 60;
+            display.textContent = `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+
+            if (timerRemainingSeconds <= 0) {
+                display.className = 'font-display font-black text-xl sm:text-2xl text-pl-pink tracking-wider';
+                if (statusEl) {
+                    statusEl.textContent = 'Full Time';
+                    statusEl.className = 'text-[10px] font-black px-2 py-0.5 rounded bg-pl-pink text-white uppercase';
+                }
+            } else if (timerRunning) {
+                display.className = 'font-display font-black text-xl sm:text-2xl text-emerald-600 tracking-wider';
+                if (statusEl) {
+                    statusEl.textContent = 'Live';
+                    statusEl.className = 'text-[10px] font-black px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 uppercase';
+                }
+            } else {
+                display.className = 'font-display font-black text-xl sm:text-2xl text-pl-purple tracking-wider';
+                if (statusEl) {
+                    statusEl.textContent = 'Ready';
+                    statusEl.className = 'text-[10px] font-bold px-2 py-0.5 rounded bg-slate-100 text-slate-500 uppercase';
+                }
+            }
+
+            if (btn) {
+                btn.innerHTML = timerRunning
+                    ? '<i class="fa-solid fa-pause text-amber-300 text-[10px]"></i> Pause'
+                    : '<i class="fa-solid fa-play text-pl-neon text-[10px]"></i> Start';
+            }
+        }
+
+        function toggleMatchTimer() {
+            if (!isAdmin) return;
+            if (timerRunning) {
+                clearInterval(timerInterval);
+                timerRunning = false;
+            } else {
+                if (timerRemainingSeconds <= 0) {
+                    timerRemainingSeconds = (state.settings?.playTimeMinutes || 15) * 60;
+                }
+                timerRunning = true;
+                timerInterval = setInterval(() => {
+                    if (timerRemainingSeconds > 0) {
+                        timerRemainingSeconds -= 1;
+                        updateTimerDisplay();
+                    } else {
+                        clearInterval(timerInterval);
+                        timerRunning = false;
+                        updateTimerDisplay();
+                        showToast('Full Time! Match clock finished.');
+                    }
+                }, 1000);
+            }
+            updateTimerDisplay();
+        }
+
+        function resetMatchTimer() {
+            if (timerInterval) clearInterval(timerInterval);
+            timerRunning = false;
+            timerRemainingSeconds = (state.settings?.playTimeMinutes || 15) * 60;
+            updateTimerDisplay();
+        }
+
         function renderTeamEditors() {
-            const g1 = document.getElementById('editor-boys-g1');
-            const g2 = document.getElementById('editor-boys-g2');
-            const girls = document.getElementById('editor-girls');
-            if (!g1 || !g2 || !girls) return;
+            const cfg = state.settings;
+            const setVal = (id, val) => {
+                const el = document.getElementById(id);
+                if (el && document.activeElement !== el) el.value = val;
+            };
 
-            g1.innerHTML = state.boysTeams.filter(t => t.group === 'G1').map((t, i) => `
-                <div class="flex items-center gap-1.5">
-                    <span class="w-4 text-xs font-bold text-slate-400">${i + 1}.</span>
-                    <input type="text" value="${escapeHtml(t.name)}" onchange="renameTeam('boys', '${t.id}', this.value)" class="flex-1 rounded-lg border border-slate-200 px-2.5 py-1 text-xs font-bold text-slate-800" />
-                    <button onclick="moveBoysTeamGroup('${t.id}', 'G2')" class="px-2 py-1 rounded bg-slate-100 hover:bg-blue-100 text-slate-600 text-[10px] font-bold">G2</button>
-                </div>
-            `).join('');
+            setVal('setting-title', cfg.title);
+            setVal('setting-start-time', cfg.startTime);
+            setVal('setting-pitches', cfg.pitches);
+            setVal('setting-play-time', cfg.playTimeMinutes);
+            setVal('setting-break-time', cfg.breakTimeMinutes);
+            setVal('setting-pts-win', cfg.pointsWin);
+            setVal('setting-pts-draw', cfg.pointsDraw);
+            setVal('setting-pts-loss', cfg.pointsLoss);
 
-            g2.innerHTML = state.boysTeams.filter(t => t.group === 'G2').map((t, i) => `
-                <div class="flex items-center gap-1.5">
-                    <span class="w-4 text-xs font-bold text-slate-400">${i + 6}.</span>
-                    <input type="text" value="${escapeHtml(t.name)}" onchange="renameTeam('boys', '${t.id}', this.value)" class="flex-1 rounded-lg border border-slate-200 px-2.5 py-1 text-xs font-bold text-slate-800" />
-                    <button onclick="moveBoysTeamGroup('${t.id}', 'G1')" class="px-2 py-1 rounded bg-slate-100 hover:bg-purple-100 text-slate-600 text-[10px] font-bold">G1</button>
-                </div>
-            `).join('');
+            ['boys', 'girls'].forEach(division => {
+                const divCfg = cfg[division];
+                setVal(`${division}-groups-count`, divCfg.groupsCount);
+                setVal(`${division}-format`, divCfg.format);
+                setVal(`${division}-rounds`, divCfg.rounds);
+                setVal(`${division}-qualify`, divCfg.qualifyPerGroup);
 
-            girls.innerHTML = state.girlsTeams.map((t, i) => `
-                <div class="flex items-center gap-1.5">
-                    <span class="w-4 text-xs font-bold text-slate-400">${i + 1}.</span>
-                    <input type="text" value="${escapeHtml(t.name)}" onchange="renameTeam('girls', '${t.id}', this.value)" class="flex-1 rounded-lg border border-slate-200 px-2.5 py-1 text-xs font-bold text-slate-800" />
-                </div>
-            `).join('');
+                const roundsLabel = document.getElementById(`${division}-rounds-label`);
+                if (roundsLabel) {
+                    roundsLabel.textContent = divCfg.format === 'round_robin' ? 'RR Cycles' : 'Games / Team';
+                }
+
+                const groups = getGroupCodes(division);
+                const addGroupSel = document.getElementById(`add-${division}-team-group`);
+                if (addGroupSel) {
+                    const prev = addGroupSel.value;
+                    addGroupSel.innerHTML = groups.map((g, i) => `<option value="${g}">Group ${i + 1}</option>`).join('');
+                    if (groups.includes(prev)) addGroupSel.value = prev;
+                    addGroupSel.classList.toggle('hidden', groups.length <= 1);
+                }
+
+                const editorContainer = document.getElementById(`editor-${division}-groups`);
+                if (!editorContainer) return;
+
+                const teams = division === 'boys' ? state.boysTeams : state.girlsTeams;
+                editorContainer.innerHTML = groups.map((g, gIdx) => {
+                    const groupTeams = teams.filter(t => t.group === g);
+                    const groupTitle = groups.length === 1 ? 'All Teams' : `Group ${gIdx + 1}`;
+                    return `
+                        <div class="rounded-xl border border-slate-200 overflow-hidden">
+                            <div class="bg-slate-50 px-3 py-1.5 border-b border-slate-200 flex items-center justify-between">
+                                <span class="text-[11px] font-black uppercase text-slate-700">${groupTitle}</span>
+                                <span class="text-[10px] font-bold text-slate-400">${groupTeams.length} Team${groupTeams.length !== 1 ? 's' : ''}</span>
+                            </div>
+                            <div class="p-2.5 space-y-1.5">
+                                ${groupTeams.length === 0 ? `<p class="text-[11px] text-slate-400 italic text-center py-2">No teams in this group</p>` : groupTeams.map((t, i) => `
+                                    <div class="flex items-center gap-1.5">
+                                        <span class="w-4 text-[11px] font-bold text-slate-400">${i + 1}.</span>
+                                        <input type="text" value="${escapeHtml(t.name)}" onchange="renameTeam('${division}', '${t.id}', this.value)"
+                                            class="flex-1 min-w-0 rounded-lg border border-slate-200 px-2.5 py-1 text-xs font-bold text-slate-800 focus:outline-none focus:ring-2 focus:ring-pl-purple" />
+                                        ${groups.length > 1 ? `
+                                            <select onchange="moveTeamGroup('${division}', '${t.id}', this.value)" class="rounded-lg border border-slate-200 bg-slate-50 px-1.5 py-1 text-[10px] font-bold text-slate-700">
+                                                ${groups.map((optG, optIdx) => `<option value="${optG}" ${t.group === optG ? 'selected' : ''}>G${optIdx + 1}</option>`).join('')}
+                                            </select>
+                                        ` : ''}
+                                        <button onclick="removeTeam('${division}', '${t.id}')" class="p-1 text-slate-300 hover:text-rose-500 transition text-xs" title="Remove team">
+                                            <i class="fa-solid fa-trash-can"></i>
+                                        </button>
+                                    </div>
+                                `).join('')}
+                            </div>
+                        </div>
+                    `;
+                }).join('');
+            });
+        }
+
+        function updateGlobalSettings() {
+            if (!isAdmin) return;
+            const cfg = state.settings;
+            const titleInput = document.getElementById('setting-title')?.value.trim();
+            if (titleInput) cfg.title = titleInput;
+            cfg.startTime = document.getElementById('setting-start-time')?.value || '09:00';
+            cfg.pitches = Math.min(4, Math.max(1, parseInt(document.getElementById('setting-pitches')?.value || '1', 10)));
+            const newPlayTime = Math.min(120, Math.max(1, parseInt(document.getElementById('setting-play-time')?.value || '15', 10)));
+            const playTimeChanged = newPlayTime !== cfg.playTimeMinutes;
+            cfg.playTimeMinutes = newPlayTime;
+            cfg.breakTimeMinutes = Math.min(60, Math.max(0, parseInt(document.getElementById('setting-break-time')?.value || '5', 10)));
+            cfg.pointsWin = Math.max(1, parseInt(document.getElementById('setting-pts-win')?.value || '3', 10));
+            cfg.pointsDraw = Math.max(0, parseInt(document.getElementById('setting-pts-draw')?.value || '1', 10));
+            cfg.pointsLoss = Math.max(0, parseInt(document.getElementById('setting-pts-loss')?.value || '0', 10));
+
+            if (playTimeChanged && !timerRunning) {
+                timerRemainingSeconds = cfg.playTimeMinutes * 60;
+            }
+
+            saveState();
+            renderAll();
+            showToast('Tournament settings saved');
+        }
+
+        function updateDivisionSettings(division) {
+            if (!isAdmin) return;
+            const divCfg = state.settings[division];
+            const prevGroups = divCfg.groupsCount;
+            const prevFormat = divCfg.format;
+            const prevRounds = divCfg.rounds;
+
+            divCfg.groupsCount = Math.min(4, Math.max(1, parseInt(document.getElementById(`${division}-groups-count`)?.value || '1', 10)));
+            divCfg.format = document.getElementById(`${division}-format`)?.value || 'games_per_team';
+            divCfg.rounds = Math.min(15, Math.max(1, parseInt(document.getElementById(`${division}-rounds`)?.value || '2', 10)));
+            divCfg.qualifyPerGroup = Math.min(8, Math.max(1, parseInt(document.getElementById(`${division}-qualify`)?.value || '2', 10)));
+
+            const teams = division === 'boys' ? state.boysTeams : state.girlsTeams;
+            if (divCfg.groupsCount !== prevGroups) {
+                const groups = getGroupCodes(division);
+                teams.forEach((t, idx) => {
+                    t.group = groups[idx % groups.length];
+                });
+            }
+
+            if (divCfg.groupsCount !== prevGroups || divCfg.format !== prevFormat || divCfg.rounds !== prevRounds) {
+                regenerateDivisionFixtures(division, false);
+                showToast(`${division === 'boys' ? 'Boys' : 'Girls'} draw updated`);
+            } else {
+                showToast('Qualification updated');
+            }
+
+            saveState();
+            renderAll();
+        }
+
+        function addTeam(division) {
+            if (!isAdmin) return;
+            const input = document.getElementById(`add-${division}-team-name`);
+            const groupSel = document.getElementById(`add-${division}-team-group`);
+            const name = input?.value.trim();
+            if (!name) return;
+
+            const list = division === 'boys' ? state.boysTeams : state.girlsTeams;
+            const group = groupSel && !groupSel.classList.contains('hidden') ? groupSel.value : 'G1';
+            const prefix = division === 'boys' ? 'b' : 'g';
+            const newTeam = {
+                id: `${prefix}_${Date.now()}_${Math.random().toString(36).substring(2, 5)}`,
+                name,
+                group,
+                seed: list.length + 1
+            };
+            list.push(newTeam);
+            input.value = '';
+
+            regenerateDivisionFixtures(division, false);
+            saveState();
+            renderAll();
+            showToast(`Added "${name}"`);
+        }
+
+        function removeTeam(division, teamId) {
+            if (!isAdmin) return;
+            const list = division === 'boys' ? state.boysTeams : state.girlsTeams;
+            const removed = list.find(t => t.id === teamId);
+            if (division === 'boys') {
+                state.boysTeams = state.boysTeams.filter(t => t.id !== teamId);
+            } else {
+                state.girlsTeams = state.girlsTeams.filter(t => t.id !== teamId);
+            }
+
+            regenerateDivisionFixtures(division, false);
+            saveState();
+            renderAll();
+            if (removed) showToast(`Removed "${removed.name}"`);
+        }
+
+        function clearAllTeamsAndMatches() {
+            if (!isAdmin) return;
+            state.boysTeams = [];
+            state.girlsTeams = [];
+            state.boysMatches = [];
+            state.girlsMatches = [];
+            clearKnockoutSeeds('boys');
+            clearKnockoutSeeds('girls');
+            saveState();
+            renderAll();
+            showToast('All teams and fixtures cleared');
         }
 
         function renameTeam(division, teamId, newName) {
@@ -1577,42 +2091,98 @@
             }
         }
 
-        function moveBoysTeamGroup(teamId, targetGroup) {
-            const team = state.boysTeams.find(t => t.id === teamId);
-            if (!team) return;
-            const other = state.boysTeams.filter(t => t.group === targetGroup);
-            if (other.length >= 5) other[other.length - 1].group = team.group;
+        function moveTeamGroup(division, teamId, targetGroup) {
+            if (!isAdmin) return;
+            const list = division === 'boys' ? state.boysTeams : state.girlsTeams;
+            const team = list.find(t => t.id === teamId);
+            if (!team || team.group === targetGroup) return;
             team.group = targetGroup;
 
-            state.boysMatches = [
-                ...generateTwoGamesPerTeamFixtures(state.boysTeams.filter(t => t.group === 'G1').map(t => t.id), 'boys', 'G1'),
-                ...generateTwoGamesPerTeamFixtures(state.boysTeams.filter(t => t.group === 'G2').map(t => t.id), 'boys', 'G2')
-            ];
+            regenerateDivisionFixtures(division, false);
             saveState();
             renderAll();
-            showToast(`Moved to ${targetGroup}`);
+            showToast(`Moved "${team.name}" to ${targetGroup}`);
         }
 
-        function generateTwoGamesPerTeamFixtures(teamIds, division, group) {
-            const n = teamIds.length;
-            if (n < 3) return [];
+        function generateRoundRobinRounds(teamIds) {
+            const ids = [...teamIds];
+            if (ids.length < 2) return [];
+            if (ids.length % 2 === 1) ids.push(null); // BYE
 
-            const rawPairs = [];
-            for (let i = 0; i < n; i++) {
-                rawPairs.push({
-                    homeId: teamIds[i],
-                    awayId: teamIds[(i + 1) % n]
-                });
+            const n = ids.length;
+            const rounds = [];
+            for (let r = 0; r < n - 1; r++) {
+                const roundPairs = [];
+                for (let i = 0; i < n / 2; i++) {
+                    const home = ids[i];
+                    const away = ids[n - 1 - i];
+                    if (home !== null && away !== null) {
+                        roundPairs.push(r % 2 === 0 ? { homeId: home, awayId: away } : { homeId: away, awayId: home });
+                    }
+                }
+                rounds.push(roundPairs);
+                const fixed = ids[0];
+                const last = ids.pop();
+                ids.splice(1, 0, last);
+                ids[0] = fixed;
             }
+            return rounds;
+        }
 
+        function generateFixtures(teamIds, division, group, format = 'games_per_team', rounds = 2) {
+            const n = teamIds.length;
+            if (n < 2) return [];
+
+            const numRounds = Math.max(1, parseInt(rounds || 2, 10));
+            const rrRounds = generateRoundRobinRounds(teamIds);
             const orderedPairs = [];
-            for (let i = 0; i < n; i += 2) orderedPairs.push(rawPairs[i]);
-            for (let i = 1; i < n; i += 2) orderedPairs.push(rawPairs[i]);
+
+            if (format === 'round_robin') {
+                for (let c = 0; c < numRounds; c++) {
+                    rrRounds.forEach((pairs, rIdx) => {
+                        pairs.forEach(p => {
+                            orderedPairs.push({
+                                homeId: c % 2 === 0 ? p.homeId : p.awayId,
+                                awayId: c % 2 === 0 ? p.awayId : p.homeId,
+                                round: c * rrRounds.length + rIdx + 1
+                            });
+                        });
+                    });
+                }
+            } else {
+                // games_per_team
+                if (n >= 3 && numRounds % 2 === 0 && n % 2 === 1) {
+                    const halfCycles = numRounds / 2;
+                    const maxStep = Math.floor((n - 1) / 2);
+                    for (let c = 0; c < halfCycles; c++) {
+                        const step = (c % maxStep) + 1;
+                        const rawPairs = [];
+                        for (let i = 0; i < n; i++) {
+                            rawPairs.push({ homeId: teamIds[i], awayId: teamIds[(i + step) % n] });
+                        }
+                        for (let i = 0; i < n; i += 2) orderedPairs.push({ ...rawPairs[i], round: c * 2 + 1 });
+                        for (let i = 1; i < n; i += 2) orderedPairs.push({ ...rawPairs[i], round: c * 2 + 2 });
+                    }
+                } else {
+                    for (let r = 0; r < numRounds; r++) {
+                        const pairs = rrRounds[r % rrRounds.length];
+                        const cycle = Math.floor(r / rrRounds.length);
+                        pairs.forEach(p => {
+                            orderedPairs.push({
+                                homeId: cycle % 2 === 0 ? p.homeId : p.awayId,
+                                awayId: cycle % 2 === 0 ? p.awayId : p.homeId,
+                                round: r + 1
+                            });
+                        });
+                    }
+                }
+            }
 
             return orderedPairs.map((pair, idx) => ({
                 id: `${division}_${group}_m${idx + 1}_${Date.now()}_${Math.random().toString(36).substring(2, 6)}`,
                 division,
                 group,
+                round: pair.round,
                 matchNumber: idx + 1,
                 homeId: pair.homeId,
                 awayId: pair.awayId,
@@ -1622,31 +2192,48 @@
             }));
         }
 
+        function generateTwoGamesPerTeamFixtures(teamIds, division, group) {
+            return generateFixtures(teamIds, division, group, 'games_per_team', 2);
+        }
+
+        function regenerateDivisionFixtures(division, shuffleTeams = true) {
+            const teams = division === 'boys' ? state.boysTeams : state.girlsTeams;
+            const divCfg = state.settings[division];
+            const groups = getGroupCodes(division);
+            const matches = [];
+
+            groups.forEach(g => {
+                let ids = teams.filter(t => t.group === g).map(t => t.id);
+                if (shuffleTeams) ids = shuffleArray(ids);
+                matches.push(...generateFixtures(ids, division, g, divCfg.format, divCfg.rounds));
+            });
+
+            if (division === 'boys') state.boysMatches = matches;
+            else state.girlsMatches = matches;
+        }
+
         function shuffleAndRedraw(division) {
-            if (division === 'boys') {
-                state.boysMatches = [
-                    ...generateTwoGamesPerTeamFixtures(shuffleArray(state.boysTeams.filter(t => t.group === 'G1').map(t => t.id)), 'boys', 'G1'),
-                    ...generateTwoGamesPerTeamFixtures(shuffleArray(state.boysTeams.filter(t => t.group === 'G2').map(t => t.id)), 'boys', 'G2')
-                ];
-                showToast('Boys draw redrawn');
-            } else {
-                state.girlsMatches = generateTwoGamesPerTeamFixtures(shuffleArray(state.girlsTeams.map(t => t.id)), 'girls', 'G1');
-                showToast('Girls draw redrawn');
-            }
+            regenerateDivisionFixtures(division, true);
+            showToast(`${division === 'boys' ? 'Boys' : 'Girls'} draw redrawn`);
             saveState();
             renderAll();
         }
 
-        function randomizeBoysGroupsEntirely() {
-            const shuffled = shuffleArray([...state.boysTeams]);
-            shuffled.forEach((t, idx) => t.group = idx < 5 ? 'G1' : 'G2');
-            state.boysMatches = [
-                ...generateTwoGamesPerTeamFixtures(state.boysTeams.filter(t => t.group === 'G1').map(t => t.id), 'boys', 'G1'),
-                ...generateTwoGamesPerTeamFixtures(state.boysTeams.filter(t => t.group === 'G2').map(t => t.id), 'boys', 'G2')
-            ];
+        function randomizeDivisionGroups(division) {
+            const teams = division === 'boys' ? state.boysTeams : state.girlsTeams;
+            const groups = getGroupCodes(division);
+            const shuffled = shuffleArray([...teams]);
+            shuffled.forEach((t, idx) => {
+                t.group = groups[idx % groups.length];
+            });
+            regenerateDivisionFixtures(division, true);
             saveState();
             renderAll();
-            showToast('Boys regrouped');
+            showToast(`${division === 'boys' ? 'Boys' : 'Girls'} groups randomized & redrawn`);
+        }
+
+        function randomizeBoysGroupsEntirely() {
+            randomizeDivisionGroups('boys');
         }
 
         function clearAllScoresOnly() {
@@ -1663,8 +2250,12 @@
             currentCustomMatchDivision = division;
             const modal = document.getElementById('custom-match-modal');
             const groupWrapper = document.getElementById('custom-match-group-wrapper');
+            const groupSel = document.getElementById('custom-match-group');
+            const groups = getGroupCodes(division);
+
             document.getElementById('custom-match-error').classList.add('hidden');
-            if (division === 'boys') groupWrapper.classList.remove('hidden');
+            groupSel.innerHTML = groups.map((g, i) => `<option value="${g}">${division === 'boys' ? 'Boys' : 'Girls'} Group ${i + 1}</option>`).join('');
+            if (groups.length > 1) groupWrapper.classList.remove('hidden');
             else groupWrapper.classList.add('hidden');
 
             populateCustomMatchTeams();
@@ -1680,7 +2271,8 @@
         function populateCustomMatchTeams() {
             const homeSel = document.getElementById('custom-match-home');
             const awaySel = document.getElementById('custom-match-away');
-            const groupCode = currentCustomMatchDivision === 'boys' ? document.getElementById('custom-match-group').value : 'G1';
+            const groupSel = document.getElementById('custom-match-group');
+            const groupCode = groupSel ? (groupSel.value || 'G1') : 'G1';
             const teams = (currentCustomMatchDivision === 'boys' ? state.boysTeams : state.girlsTeams).filter(t => t.group === groupCode);
             const html = teams.map(t => `<option value="${t.id}">${escapeHtml(t.name)}</option>`).join('');
             homeSel.innerHTML = html;
@@ -1695,7 +2287,7 @@
                 document.getElementById('custom-match-error').classList.remove('hidden');
                 return;
             }
-            const groupCode = currentCustomMatchDivision === 'boys' ? document.getElementById('custom-match-group').value : 'G1';
+            const groupCode = document.getElementById('custom-match-group')?.value || 'G1';
             const newMatch = { id: `${currentCustomMatchDivision}_${groupCode}_cust_${Date.now()}`, division: currentCustomMatchDivision, group: groupCode, matchNumber: 99, homeId, awayId, homeScore: null, awayScore: null, status: 'upcoming' };
             if (currentCustomMatchDivision === 'boys') state.boysMatches.push(newMatch);
             else state.girlsMatches.push(newMatch);
@@ -1724,10 +2316,11 @@
                         });
                         if (response.ok) {
                             const data = await response.json();
-                            if (data.state) state = data.state;
+                            if (data.state) state = normalizeState(data.state);
                         }
                     } catch (e) {}
                     saveState();
+                    resetMatchTimer();
                     renderAll();
                     closeConfirmModal();
                     showToast('Tournament reset');
@@ -1777,12 +2370,13 @@
         }
 
         function renderAll() {
-            renderGroupFixtures('boys-g1-fixtures', 'boys-g1-games-badge', 'boys', 'G1');
-            renderGroupFixtures('boys-g2-fixtures', 'boys-g2-games-badge', 'boys', 'G2');
-            renderGroupFixtures('girls-fixtures', 'girls-games-badge', 'girls', 'G1');
+            renderHeaderAndBadges();
+            renderDivisionGroups('boys');
+            renderDivisionGroups('girls');
             refreshStandingsAndKnockouts();
             renderMasterSchedule();
             renderTeamEditors();
+            updateTimerDisplay();
         }
 
         window.onload = function () {

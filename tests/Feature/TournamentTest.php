@@ -28,6 +28,18 @@ class TournamentTest extends TestCase
                 'success',
                 'title',
                 'state' => [
+                    'settings' => [
+                        'title',
+                        'startTime',
+                        'playTimeMinutes',
+                        'breakTimeMinutes',
+                        'pitches',
+                        'pointsWin',
+                        'pointsDraw',
+                        'pointsLoss',
+                        'boys' => ['groupsCount', 'format', 'rounds', 'qualifyPerGroup'],
+                        'girls' => ['groupsCount', 'format', 'rounds', 'qualifyPerGroup'],
+                    ],
                     'boysTeams',
                     'girlsTeams',
                     'boysMatches',
@@ -36,6 +48,11 @@ class TournamentTest extends TestCase
                     'girlsKnockout',
                 ],
             ]);
+
+        $this->assertEmpty($response->json('state.boysTeams'));
+        $this->assertEmpty($response->json('state.girlsTeams'));
+        $this->assertEmpty($response->json('state.boysMatches'));
+        $this->assertEmpty($response->json('state.girlsMatches'));
     }
 
     public function test_verify_pin_fails_with_wrong_pin(): void
@@ -64,10 +81,25 @@ class TournamentTest extends TestCase
         $stateResponse = $this->getJson('/api/tournament/state');
         $state = $stateResponse->json('state');
 
-        // Update score of first match
-        $state['boysMatches'][0]['homeScore'] = 3;
-        $state['boysMatches'][0]['awayScore'] = 1;
-        $state['boysMatches'][0]['status'] = 'completed';
+        // Add teams and a match, then set score
+        $state['boysTeams'] = [
+            ['id' => 'b1', 'name' => 'Lions', 'group' => 'G1', 'seed' => 1],
+            ['id' => 'b2', 'name' => 'Tigers', 'group' => 'G1', 'seed' => 2],
+        ];
+        $state['boysMatches'] = [
+            [
+                'id' => 'boys_G1_m1',
+                'division' => 'boys',
+                'group' => 'G1',
+                'round' => 1,
+                'matchNumber' => 1,
+                'homeId' => 'b1',
+                'awayId' => 'b2',
+                'homeScore' => 3,
+                'awayScore' => 1,
+                'status' => 'completed',
+            ],
+        ];
 
         $updateResponse = $this->postJson('/api/tournament/state', [
             'pin' => '1234',
@@ -99,6 +131,42 @@ class TournamentTest extends TestCase
         // New PIN works
         $successResponse = $this->postJson('/api/tournament/verify-pin', ['pin' => '5678']);
         $successResponse->assertStatus(200);
+    }
+
+    public function test_admin_can_customize_rosters_rounds_and_play_time(): void
+    {
+        $state = $this->getJson('/api/tournament/state')->json('state');
+
+        $state['settings']['title'] = 'Custom Cup 2026';
+        $state['settings']['playTimeMinutes'] = 20;
+        $state['settings']['breakTimeMinutes'] = 10;
+        $state['settings']['pitches'] = 2;
+        $state['settings']['boys']['groupsCount'] = 3;
+        $state['settings']['boys']['format'] = 'round_robin';
+        $state['settings']['boys']['rounds'] = 2;
+
+        $state['boysTeams'][] = [
+            'id' => 'b_custom_11',
+            'name' => 'Custom Falcons',
+            'group' => 'G3',
+            'seed' => 11,
+        ];
+
+        $updateResponse = $this->postJson('/api/tournament/state', [
+            'pin' => '1234',
+            'state' => $state,
+        ]);
+
+        $updateResponse->assertStatus(200)
+            ->assertJson(['success' => true]);
+
+        $checkResponse = $this->getJson('/api/tournament/state');
+        $this->assertEquals('Custom Cup 2026', $checkResponse->json('title'));
+        $this->assertEquals(20, $checkResponse->json('state.settings.playTimeMinutes'));
+        $this->assertEquals(2, $checkResponse->json('state.settings.pitches'));
+        $this->assertEquals('round_robin', $checkResponse->json('state.settings.boys.format'));
+        $this->assertEquals(3, $checkResponse->json('state.settings.boys.groupsCount'));
+        $this->assertCount(1, $checkResponse->json('state.boysTeams'));
     }
 }
 

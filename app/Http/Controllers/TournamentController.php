@@ -126,6 +126,8 @@ class TournamentController extends Controller
 
         if ($request->filled('title')) {
             $tournament->title = $request->input('title');
+        } elseif (!empty($payload['settings']['title']) && is_string($payload['settings']['title'])) {
+            $tournament->title = trim($payload['settings']['title']);
         }
 
         try {
@@ -213,6 +215,7 @@ class TournamentController extends Controller
         $freshState = Tournament::defaultState();
         $freshState['adminPin'] = $expectedPin;
 
+        $tournament->title = $freshState['settings']['title'] ?? 'Play it Forward — Tiyende Pamodzi Tournament';
         $tournament->state = $freshState;
 
         try {

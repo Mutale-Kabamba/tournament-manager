@@ -57,45 +57,46 @@ class Tournament extends Model
     }
 
     /**
-     * Generate the default tournament state matching the handwritten sheet.
+     * Default tournament settings for play time, rounds, groups, and points.
+     */
+    public static function defaultSettings(): array
+    {
+        return [
+            'title' => 'Play it Forward — Tiyende Pamodzi Tournament',
+            'startTime' => '09:00',
+            'playTimeMinutes' => 15,
+            'breakTimeMinutes' => 5,
+            'pitches' => 1,
+            'pointsWin' => 3,
+            'pointsDraw' => 1,
+            'pointsLoss' => 0,
+            'boys' => [
+                'groupsCount' => 2,
+                'format' => 'games_per_team',
+                'rounds' => 2,
+                'qualifyPerGroup' => 2,
+            ],
+            'girls' => [
+                'groupsCount' => 1,
+                'format' => 'games_per_team',
+                'rounds' => 2,
+                'qualifyPerGroup' => 4,
+            ],
+        ];
+    }
+
+    /**
+     * Generate a clean default tournament state with no preloaded teams.
      */
     public static function defaultState(): array
     {
-        $boysTeams = [
-            ['id' => 'b1', 'name' => 'Anthony', 'group' => 'G1', 'seed' => 1],
-            ['id' => 'b2', 'name' => 'Mumba', 'group' => 'G1', 'seed' => 2],
-            ['id' => 'b3', 'name' => 'Frank', 'group' => 'G1', 'seed' => 3],
-            ['id' => 'b4', 'name' => 'Eliza', 'group' => 'G1', 'seed' => 4],
-            ['id' => 'b5', 'name' => 'Poniso', 'group' => 'G1', 'seed' => 5],
-            ['id' => 'b6', 'name' => 'Betty', 'group' => 'G2', 'seed' => 6],
-            ['id' => 'b7', 'name' => 'Tasila', 'group' => 'G2', 'seed' => 7],
-            ['id' => 'b8', 'name' => 'Kambenja', 'group' => 'G2', 'seed' => 8],
-            ['id' => 'b9', 'name' => 'Wisdom', 'group' => 'G2', 'seed' => 9],
-            ['id' => 'b10', 'name' => 'Thelma', 'group' => 'G2', 'seed' => 10],
-        ];
-
-        $girlsTeams = [
-            ['id' => 'g1', 'name' => 'Eugene', 'group' => 'G1', 'seed' => 1],
-            ['id' => 'g2', 'name' => 'Gift', 'group' => 'G1', 'seed' => 2],
-            ['id' => 'g3', 'name' => 'Edma', 'group' => 'G1', 'seed' => 3],
-            ['id' => 'g4', 'name' => 'Gracious', 'group' => 'G1', 'seed' => 4],
-            ['id' => 'g5', 'name' => 'Fredrick', 'group' => 'G1', 'seed' => 5],
-            ['id' => 'g6', 'name' => 'Maureen', 'group' => 'G1', 'seed' => 6],
-        ];
-
-        $boysG1Ids = array_column(array_filter($boysTeams, fn ($t) => $t['group'] === 'G1'), 'id');
-        $boysG2Ids = array_column(array_filter($boysTeams, fn ($t) => $t['group'] === 'G2'), 'id');
-        $girlsIds = array_column($girlsTeams, 'id');
-
         return [
             'adminPin' => '1234',
-            'boysTeams' => $boysTeams,
-            'girlsTeams' => $girlsTeams,
-            'boysMatches' => array_merge(
-                static::generateTwoGamesPerTeamFixtures($boysG1Ids, 'boys', 'G1'),
-                static::generateTwoGamesPerTeamFixtures($boysG2Ids, 'boys', 'G2')
-            ),
-            'girlsMatches' => static::generateTwoGamesPerTeamFixtures($girlsIds, 'girls', 'G1'),
+            'settings' => static::defaultSettings(),
+            'boysTeams' => [],
+            'girlsTeams' => [],
+            'boysMatches' => [],
+            'girlsMatches' => [],
             'boysKnockout' => [
                 'sf1' => ['id' => 'b_sf1', 'label' => 'Semi-Final 1', 'sublabel' => '1st Group 1 vs 2nd Group 2', 'homeScore' => null, 'awayScore' => null, 'homePen' => null, 'awayPen' => null, 'status' => 'upcoming', 'customHomeId' => null, 'customAwayId' => null],
                 'sf2' => ['id' => 'b_sf2', 'label' => 'Semi-Final 2', 'sublabel' => '1st Group 2 vs 2nd Group 1', 'homeScore' => null, 'awayScore' => null, 'homePen' => null, 'awayPen' => null, 'status' => 'upcoming', 'customHomeId' => null, 'customAwayId' => null],
