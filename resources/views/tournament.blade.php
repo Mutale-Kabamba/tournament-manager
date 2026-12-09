@@ -424,22 +424,17 @@
                     </div>
                     <div>
                         <label class="block text-[10px] font-black uppercase text-slate-400 tracking-wider mb-1">Pitches / Fields</label>
-                        <select id="setting-pitches" onchange="updateGlobalSettings()"
-                            class="w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-xs font-bold text-slate-800 focus:outline-none focus:ring-2 focus:ring-pl-purple focus:bg-white">
-                            <option value="1">1 Pitch</option>
-                            <option value="2">2 Pitches</option>
-                            <option value="3">3 Pitches</option>
-                            <option value="4">4 Pitches</option>
-                        </select>
+                        <input type="number" id="setting-pitches" min="1" max="16" placeholder="e.g. 1" onchange="updateGlobalSettings()"
+                            class="w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-xs font-bold text-slate-800 focus:outline-none focus:ring-2 focus:ring-pl-purple focus:bg-white" />
                     </div>
                     <div>
-                        <label class="block text-[10px] font-black uppercase text-slate-400 tracking-wider mb-1">Play Time (mins / match)</label>
-                        <input type="number" id="setting-play-time" min="1" max="120" onchange="updateGlobalSettings()"
+                        <label class="block text-[10px] font-black uppercase text-slate-400 tracking-wider mb-1">Default Play Time (mins)</label>
+                        <input type="number" id="setting-play-time" min="1" max="180" placeholder="e.g. 15" onchange="updateGlobalSettings()"
                             class="w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-xs font-bold text-slate-800 focus:outline-none focus:ring-2 focus:ring-pl-purple focus:bg-white" />
                     </div>
                     <div>
                         <label class="block text-[10px] font-black uppercase text-slate-400 tracking-wider mb-1">Break / Changeover (mins)</label>
-                        <input type="number" id="setting-break-time" min="0" max="60" onchange="updateGlobalSettings()"
+                        <input type="number" id="setting-break-time" min="0" max="60" placeholder="e.g. 5" onchange="updateGlobalSettings()"
                             class="w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-xs font-bold text-slate-800 focus:outline-none focus:ring-2 focus:ring-pl-purple focus:bg-white" />
                     </div>
                     <div class="sm:col-span-2 grid grid-cols-3 gap-2">
@@ -482,30 +477,30 @@
                     </div>
 
                     <!-- Boys Format Controls -->
-                    <div class="p-3 bg-slate-50 border-b border-slate-200 grid grid-cols-2 sm:grid-cols-4 gap-2">
+                    <div class="p-3 bg-slate-50 border-b border-slate-200 grid grid-cols-2 sm:grid-cols-5 gap-2">
                         <div>
                             <label class="block text-[9px] font-black uppercase text-slate-400 mb-0.5">Groups</label>
-                            <select id="boys-groups-count" onchange="updateDivisionSettings('boys')" class="w-full rounded-lg border border-slate-200 bg-white px-2 py-1.5 text-xs font-bold text-slate-800">
-                                <option value="1">1 Group (League)</option>
-                                <option value="2">2 Groups</option>
-                                <option value="3">3 Groups</option>
-                                <option value="4">4 Groups</option>
-                            </select>
+                            <input type="number" id="boys-groups-count" min="1" max="16" placeholder="e.g. 2" onchange="updateDivisionSettings('boys')" class="w-full rounded-lg border border-slate-200 bg-white px-2 py-1.5 text-xs font-bold text-slate-800" />
                         </div>
                         <div>
                             <label class="block text-[9px] font-black uppercase text-slate-400 mb-0.5">Draw Format</label>
                             <select id="boys-format" onchange="updateDivisionSettings('boys')" class="w-full rounded-lg border border-slate-200 bg-white px-2 py-1.5 text-xs font-bold text-slate-800">
+                                <option value="">-- Select --</option>
                                 <option value="games_per_team">Games / Team</option>
                                 <option value="round_robin">Full Round-Robin</option>
                             </select>
                         </div>
                         <div>
                             <label id="boys-rounds-label" class="block text-[9px] font-black uppercase text-slate-400 mb-0.5">Rounds / Games</label>
-                            <input type="number" id="boys-rounds" min="1" max="15" onchange="updateDivisionSettings('boys')" class="w-full rounded-lg border border-slate-200 bg-white px-2 py-1.5 text-xs font-bold text-slate-800" />
+                            <input type="number" id="boys-rounds" min="1" max="50" placeholder="e.g. 2" onchange="updateDivisionSettings('boys')" class="w-full rounded-lg border border-slate-200 bg-white px-2 py-1.5 text-xs font-bold text-slate-800" />
                         </div>
                         <div>
                             <label class="block text-[9px] font-black uppercase text-slate-400 mb-0.5">Qualify / Grp</label>
-                            <input type="number" id="boys-qualify" min="1" max="8" onchange="updateDivisionSettings('boys')" class="w-full rounded-lg border border-slate-200 bg-white px-2 py-1.5 text-xs font-bold text-slate-800" />
+                            <input type="number" id="boys-qualify" min="1" max="16" placeholder="e.g. 2" onchange="updateDivisionSettings('boys')" class="w-full rounded-lg border border-slate-200 bg-white px-2 py-1.5 text-xs font-bold text-slate-800" />
+                        </div>
+                        <div>
+                            <label class="block text-[9px] font-black uppercase text-slate-400 mb-0.5">Play Time (m)</label>
+                            <input type="number" id="boys-play-time" min="1" max="180" placeholder="Default" onchange="updateDivisionSettings('boys')" class="w-full rounded-lg border border-slate-200 bg-white px-2 py-1.5 text-xs font-bold text-slate-800" />
                         </div>
                     </div>
 
@@ -540,30 +535,30 @@
                     </div>
 
                     <!-- Girls Format Controls -->
-                    <div class="p-3 bg-slate-50 border-b border-slate-200 grid grid-cols-2 sm:grid-cols-4 gap-2">
+                    <div class="p-3 bg-slate-50 border-b border-slate-200 grid grid-cols-2 sm:grid-cols-5 gap-2">
                         <div>
                             <label class="block text-[9px] font-black uppercase text-slate-400 mb-0.5">Groups</label>
-                            <select id="girls-groups-count" onchange="updateDivisionSettings('girls')" class="w-full rounded-lg border border-slate-200 bg-white px-2 py-1.5 text-xs font-bold text-slate-800">
-                                <option value="1">1 Group (League)</option>
-                                <option value="2">2 Groups</option>
-                                <option value="3">3 Groups</option>
-                                <option value="4">4 Groups</option>
-                            </select>
+                            <input type="number" id="girls-groups-count" min="1" max="16" placeholder="e.g. 1" onchange="updateDivisionSettings('girls')" class="w-full rounded-lg border border-slate-200 bg-white px-2 py-1.5 text-xs font-bold text-slate-800" />
                         </div>
                         <div>
                             <label class="block text-[9px] font-black uppercase text-slate-400 mb-0.5">Draw Format</label>
                             <select id="girls-format" onchange="updateDivisionSettings('girls')" class="w-full rounded-lg border border-slate-200 bg-white px-2 py-1.5 text-xs font-bold text-slate-800">
+                                <option value="">-- Select --</option>
                                 <option value="games_per_team">Games / Team</option>
                                 <option value="round_robin">Full Round-Robin</option>
                             </select>
                         </div>
                         <div>
                             <label id="girls-rounds-label" class="block text-[9px] font-black uppercase text-slate-400 mb-0.5">Rounds / Games</label>
-                            <input type="number" id="girls-rounds" min="1" max="15" onchange="updateDivisionSettings('girls')" class="w-full rounded-lg border border-slate-200 bg-white px-2 py-1.5 text-xs font-bold text-slate-800" />
+                            <input type="number" id="girls-rounds" min="1" max="50" placeholder="e.g. 2" onchange="updateDivisionSettings('girls')" class="w-full rounded-lg border border-slate-200 bg-white px-2 py-1.5 text-xs font-bold text-slate-800" />
                         </div>
                         <div>
                             <label class="block text-[9px] font-black uppercase text-slate-400 mb-0.5">Qualify / Grp</label>
-                            <input type="number" id="girls-qualify" min="1" max="8" onchange="updateDivisionSettings('girls')" class="w-full rounded-lg border border-slate-200 bg-white px-2 py-1.5 text-xs font-bold text-slate-800" />
+                            <input type="number" id="girls-qualify" min="1" max="16" placeholder="e.g. 4" onchange="updateDivisionSettings('girls')" class="w-full rounded-lg border border-slate-200 bg-white px-2 py-1.5 text-xs font-bold text-slate-800" />
+                        </div>
+                        <div>
+                            <label class="block text-[9px] font-black uppercase text-slate-400 mb-0.5">Play Time (m)</label>
+                            <input type="number" id="girls-play-time" min="1" max="180" placeholder="Default" onchange="updateDivisionSettings('girls')" class="w-full rounded-lg border border-slate-200 bg-white px-2 py-1.5 text-xs font-bold text-slate-800" />
                         </div>
                     </div>
 
@@ -724,32 +719,47 @@
         let saveTimeout = null;
 
         const DEFAULT_SETTINGS = {
+            configured: false,
             title: 'Play it Forward — Tiyende Pamodzi Tournament',
-            startTime: '09:00',
-            playTimeMinutes: 15,
-            breakTimeMinutes: 5,
-            pitches: 1,
+            startTime: null,
+            playTimeMinutes: null,
+            breakTimeMinutes: null,
+            pitches: null,
             pointsWin: 3,
             pointsDraw: 1,
             pointsLoss: 0,
-            boys: { groupsCount: 2, format: 'games_per_team', rounds: 2, qualifyPerGroup: 2 },
-            girls: { groupsCount: 1, format: 'games_per_team', rounds: 2, qualifyPerGroup: 4 }
+            boys: { groupsCount: null, format: null, rounds: null, qualifyPerGroup: null, playTimeMinutes: null },
+            girls: { groupsCount: null, format: null, rounds: null, qualifyPerGroup: null, playTimeMinutes: null }
         };
+
+        function parseOptionalInt(val, minVal = 1) {
+            if (val === null || val === undefined || val === '') return null;
+            const parsed = parseInt(val, 10);
+            return isNaN(parsed) ? null : Math.max(minVal, parsed);
+        }
 
         function normalizeState(raw) {
             const s = raw || {};
             const cfg = s.settings || {};
+            const normDiv = (d) => ({
+                groupsCount: parseOptionalInt(d?.groupsCount, 1),
+                format: d?.format || null,
+                rounds: parseOptionalInt(d?.rounds, 1),
+                qualifyPerGroup: parseOptionalInt(d?.qualifyPerGroup, 1),
+                playTimeMinutes: parseOptionalInt(d?.playTimeMinutes, 1)
+            });
             s.settings = {
+                configured: Boolean(cfg.configured),
                 title: cfg.title || DEFAULT_SETTINGS.title,
-                startTime: cfg.startTime || DEFAULT_SETTINGS.startTime,
-                playTimeMinutes: Math.max(1, parseInt(cfg.playTimeMinutes ?? DEFAULT_SETTINGS.playTimeMinutes, 10) || 15),
-                breakTimeMinutes: Math.max(0, parseInt(cfg.breakTimeMinutes ?? DEFAULT_SETTINGS.breakTimeMinutes, 10) || 0),
-                pitches: Math.min(4, Math.max(1, parseInt(cfg.pitches ?? DEFAULT_SETTINGS.pitches, 10) || 1)),
-                pointsWin: parseInt(cfg.pointsWin ?? DEFAULT_SETTINGS.pointsWin, 10) || 3,
-                pointsDraw: parseInt(cfg.pointsDraw ?? DEFAULT_SETTINGS.pointsDraw, 10) || 1,
-                pointsLoss: parseInt(cfg.pointsLoss ?? DEFAULT_SETTINGS.pointsLoss, 10) || 0,
-                boys: { ...DEFAULT_SETTINGS.boys, ...(cfg.boys || {}) },
-                girls: { ...DEFAULT_SETTINGS.girls, ...(cfg.girls || {}) }
+                startTime: cfg.startTime || null,
+                playTimeMinutes: parseOptionalInt(cfg.playTimeMinutes, 1),
+                breakTimeMinutes: parseOptionalInt(cfg.breakTimeMinutes, 0),
+                pitches: parseOptionalInt(cfg.pitches, 1),
+                pointsWin: parseOptionalInt(cfg.pointsWin, 1) ?? 3,
+                pointsDraw: parseOptionalInt(cfg.pointsDraw, 0) ?? 1,
+                pointsLoss: parseOptionalInt(cfg.pointsLoss, 0) ?? 0,
+                boys: normDiv(cfg.boys),
+                girls: normDiv(cfg.girls)
             };
             s.boysTeams = Array.isArray(s.boysTeams) ? s.boysTeams : [];
             s.girlsTeams = Array.isArray(s.girlsTeams) ? s.girlsTeams : [];
@@ -761,7 +771,7 @@
         let state = normalizeState(INITIAL_SERVER_STATE || loadLocalState());
         let timerInterval = null;
         let timerRunning = false;
-        let timerRemainingSeconds = (state.settings?.playTimeMinutes || 15) * 60;
+        let timerRemainingSeconds = (state.settings?.playTimeMinutes || 0) * 60;
 
         function loadLocalState() {
             try {
@@ -1544,8 +1554,14 @@
         }
 
         function getGroupCodes(division) {
-            const count = Math.min(4, Math.max(1, parseInt(state.settings?.[division]?.groupsCount || 1, 10)));
+            const raw = state.settings?.[division]?.groupsCount;
+            if (!raw) return [];
+            const count = Math.min(16, Math.max(1, parseInt(raw, 10)));
             return Array.from({ length: count }, (_, i) => `G${i + 1}`);
+        }
+
+        function getDivisionPlayTime(division) {
+            return state.settings?.[division]?.playTimeMinutes || state.settings?.playTimeMinutes || null;
         }
 
         function formatMinutesToTime(totalMinutes) {
@@ -1591,23 +1607,34 @@
                 if (!badgeBox) return;
                 const teams = division === 'boys' ? state.boysTeams : state.girlsTeams;
                 const divCfg = cfg[division];
-                const gLabel = divCfg.groupsCount === 1 ? 'Single League' : `${divCfg.groupsCount} Groups`;
-                const fLabel = divCfg.format === 'round_robin'
-                    ? `${divCfg.rounds}x Round-Robin`
-                    : `${divCfg.rounds} Game${divCfg.rounds > 1 ? 's' : ''} / Team`;
-                const qLabel = divCfg.groupsCount === 1 ? `Top ${divCfg.qualifyPerGroup} to SF` : `Top ${divCfg.qualifyPerGroup} / Grp`;
+                const parts = [
+                    `<span class="px-2 py-0.2 rounded bg-purple-100 text-pl-purple font-bold">${teams.length} Team${teams.length === 1 ? '' : 's'}</span>`
+                ];
 
-                badgeBox.innerHTML = `
-                    <span class="px-2 py-0.2 rounded bg-purple-100 text-pl-purple font-bold">${teams.length} Teams</span>
-                    <span>•</span>
-                    <span class="px-2 py-0.2 rounded bg-blue-100 text-blue-800 font-bold">${gLabel}</span>
-                    <span>•</span>
-                    <span class="px-2 py-0.2 rounded bg-emerald-100 text-emerald-800 font-bold">${fLabel}</span>
-                    <span>•</span>
-                    <span class="px-2 py-0.2 rounded bg-amber-100 text-amber-800 font-bold">${cfg.playTimeMinutes}m Play</span>
-                    <span>•</span>
-                    <span class="text-pl-purple font-extrabold">${qLabel}</span>
-                `;
+                if (divCfg.groupsCount) {
+                    const gLabel = divCfg.groupsCount === 1 ? 'Single League' : `${divCfg.groupsCount} Groups`;
+                    parts.push(`<span class="px-2 py-0.2 rounded bg-blue-100 text-blue-800 font-bold">${gLabel}</span>`);
+                }
+                if (divCfg.format && divCfg.rounds) {
+                    const fLabel = divCfg.format === 'round_robin'
+                        ? `${divCfg.rounds}x Round-Robin`
+                        : `${divCfg.rounds} Game${divCfg.rounds > 1 ? 's' : ''} / Team`;
+                    parts.push(`<span class="px-2 py-0.2 rounded bg-emerald-100 text-emerald-800 font-bold">${fLabel}</span>`);
+                }
+                const divPlayTime = getDivisionPlayTime(division);
+                if (divPlayTime) {
+                    parts.push(`<span class="px-2 py-0.2 rounded bg-amber-100 text-amber-800 font-bold">${divPlayTime}m Play</span>`);
+                }
+                if (divCfg.qualifyPerGroup) {
+                    const qLabel = divCfg.groupsCount === 1 ? `Top ${divCfg.qualifyPerGroup} to SF` : `Top ${divCfg.qualifyPerGroup} / Grp`;
+                    parts.push(`<span class="text-pl-purple font-extrabold">${qLabel}</span>`);
+                }
+
+                if (parts.length === 1 && teams.length === 0) {
+                    parts.push(`<span class="text-slate-400 font-semibold italic">Custom rules not set yet</span>`);
+                }
+
+                badgeBox.innerHTML = parts.join('<span>•</span>');
             });
         }
 
@@ -1616,6 +1643,27 @@
             if (!container) return;
 
             const groups = getGroupCodes(division);
+            const teams = division === 'boys' ? state.boysTeams : state.girlsTeams;
+
+            if (groups.length === 0) {
+                container.className = 'grid grid-cols-1 gap-4';
+                container.innerHTML = `
+                    <div class="bg-white rounded-xl sm:rounded-2xl p-6 sm:p-8 shadow-2xs border border-dashed border-slate-300 text-center space-y-2.5">
+                        <div class="w-10 h-10 rounded-xl bg-purple-50 text-pl-purple flex items-center justify-center mx-auto text-base">
+                            <i class="fa-solid fa-sliders"></i>
+                        </div>
+                        <h3 class="text-sm font-extrabold text-slate-800">${division === 'boys' ? 'Boys' : 'Girls'} Tournament Not Configured</h3>
+                        <p class="text-xs text-slate-500 max-w-md mx-auto">
+                            ${teams.length === 0 ? 'No teams or group rules have been set up for this tournament yet.' : 'Set the number of groups, rounds, and play time to generate the draw.'}
+                        </p>
+                        <button onclick="switchTab('teams')" class="admin-only inline-flex items-center gap-1.5 px-4 py-2 rounded-xl pl-neon-gradient text-pl-purple text-xs font-extrabold shadow-xs hover:brightness-105 transition">
+                            <i class="fa-solid fa-wand-magic-sparkles text-[11px]"></i> Set Up Rules &amp; Teams
+                        </button>
+                    </div>
+                `;
+                return;
+            }
+
             const qualify = state.settings[division].qualifyPerGroup || 2;
             const dotColors = ['bg-pl-neon', 'bg-pl-cyan', 'bg-pl-pink', 'bg-amber-400'];
             const tagColors = [
@@ -1689,8 +1737,15 @@
 
             const cfg = state.settings;
             const summaryEl = document.getElementById('schedule-timing-summary');
+            const hasTiming = Boolean(cfg.startTime && cfg.playTimeMinutes);
             if (summaryEl) {
-                summaryEl.textContent = `Kickoff ${cfg.startTime} • ${cfg.playTimeMinutes}m play + ${cfg.breakTimeMinutes}m break • ${cfg.pitches} Pitch${cfg.pitches > 1 ? 'es' : ''}`;
+                if (hasTiming) {
+                    const brk = cfg.breakTimeMinutes ?? 0;
+                    const pitchesCount = cfg.pitches || 1;
+                    summaryEl.textContent = `Kickoff ${cfg.startTime} • ${cfg.playTimeMinutes}m play + ${brk}m break • ${pitchesCount} Pitch${pitchesCount > 1 ? 'es' : ''}`;
+                } else {
+                    summaryEl.textContent = 'Set kickoff time & play time in Draw & Teams to calculate match times';
+                }
             }
 
             const divFilter = document.getElementById('schedule-filter-division').value;
@@ -1724,20 +1779,22 @@
                 });
             }
 
-            const startMin = parseTimeToMinutes(cfg.startTime);
-            const slotDuration = cfg.playTimeMinutes + cfg.breakTimeMinutes;
+            const startMin = parseTimeToMinutes(cfg.startTime || '09:00');
+            const defaultPlay = cfg.playTimeMinutes || 15;
+            const slotDuration = defaultPlay + (cfg.breakTimeMinutes ?? 0);
             const pitches = Math.max(1, cfg.pitches || 1);
 
             const scheduled = combined.map((m, globalIdx) => {
                 const slotIndex = Math.floor(globalIdx / pitches);
                 const pitchNum = (globalIdx % pitches) + 1;
+                const matchPlay = getDivisionPlayTime(m.division) || defaultPlay;
                 const kickoffMin = startMin + slotIndex * slotDuration;
-                const endMin = kickoffMin + cfg.playTimeMinutes;
+                const endMin = kickoffMin + matchPlay;
                 return {
                     ...m,
                     globalNumber: globalIdx + 1,
                     pitchNum,
-                    timeWindow: `${formatMinutesToTime(kickoffMin)}–${formatMinutesToTime(endMin)}`
+                    timeWindow: hasTiming ? `${formatMinutesToTime(kickoffMin)}–${formatMinutesToTime(endMin)}` : 'Time TBD'
                 };
             });
 
@@ -1900,7 +1957,7 @@
             const cfg = state.settings;
             const setVal = (id, val) => {
                 const el = document.getElementById(id);
-                if (el && document.activeElement !== el) el.value = val;
+                if (el && document.activeElement !== el) el.value = val ?? '';
             };
 
             setVal('setting-title', cfg.title);
@@ -1918,6 +1975,7 @@
                 setVal(`${division}-format`, divCfg.format);
                 setVal(`${division}-rounds`, divCfg.rounds);
                 setVal(`${division}-qualify`, divCfg.qualifyPerGroup);
+                setVal(`${division}-play-time`, divCfg.playTimeMinutes);
 
                 const roundsLabel = document.getElementById(`${division}-rounds-label`);
                 if (roundsLabel) {
@@ -1937,6 +1995,14 @@
                 if (!editorContainer) return;
 
                 const teams = division === 'boys' ? state.boysTeams : state.girlsTeams;
+                if (groups.length === 0) {
+                    editorContainer.innerHTML = `
+                        <div class="rounded-xl border border-dashed border-slate-200 p-4 text-center text-xs text-slate-400">
+                            Enter the number of <strong>Groups</strong> above (e.g. 1 or 2) to start adding teams to groups.
+                        </div>
+                    `;
+                    return;
+                }
                 editorContainer.innerHTML = groups.map((g, gIdx) => {
                     const groupTeams = teams.filter(t => t.group === g);
                     const groupTitle = groups.length === 1 ? 'All Teams' : `Group ${gIdx + 1}`;
@@ -1974,18 +2040,19 @@
             const cfg = state.settings;
             const titleInput = document.getElementById('setting-title')?.value.trim();
             if (titleInput) cfg.title = titleInput;
-            cfg.startTime = document.getElementById('setting-start-time')?.value || '09:00';
-            cfg.pitches = Math.min(4, Math.max(1, parseInt(document.getElementById('setting-pitches')?.value || '1', 10)));
-            const newPlayTime = Math.min(120, Math.max(1, parseInt(document.getElementById('setting-play-time')?.value || '15', 10)));
+            cfg.startTime = document.getElementById('setting-start-time')?.value || null;
+            cfg.pitches = parseOptionalInt(document.getElementById('setting-pitches')?.value, 1);
+            const newPlayTime = parseOptionalInt(document.getElementById('setting-play-time')?.value, 1);
             const playTimeChanged = newPlayTime !== cfg.playTimeMinutes;
             cfg.playTimeMinutes = newPlayTime;
-            cfg.breakTimeMinutes = Math.min(60, Math.max(0, parseInt(document.getElementById('setting-break-time')?.value || '5', 10)));
-            cfg.pointsWin = Math.max(1, parseInt(document.getElementById('setting-pts-win')?.value || '3', 10));
-            cfg.pointsDraw = Math.max(0, parseInt(document.getElementById('setting-pts-draw')?.value || '1', 10));
-            cfg.pointsLoss = Math.max(0, parseInt(document.getElementById('setting-pts-loss')?.value || '0', 10));
+            cfg.breakTimeMinutes = parseOptionalInt(document.getElementById('setting-break-time')?.value, 0);
+            cfg.pointsWin = parseOptionalInt(document.getElementById('setting-pts-win')?.value, 1) ?? 3;
+            cfg.pointsDraw = parseOptionalInt(document.getElementById('setting-pts-draw')?.value, 0) ?? 1;
+            cfg.pointsLoss = parseOptionalInt(document.getElementById('setting-pts-loss')?.value, 0) ?? 0;
+            cfg.configured = true;
 
             if (playTimeChanged && !timerRunning) {
-                timerRemainingSeconds = cfg.playTimeMinutes * 60;
+                timerRemainingSeconds = (cfg.playTimeMinutes || 15) * 60;
             }
 
             saveState();
@@ -2000,13 +2067,15 @@
             const prevFormat = divCfg.format;
             const prevRounds = divCfg.rounds;
 
-            divCfg.groupsCount = Math.min(4, Math.max(1, parseInt(document.getElementById(`${division}-groups-count`)?.value || '1', 10)));
-            divCfg.format = document.getElementById(`${division}-format`)?.value || 'games_per_team';
-            divCfg.rounds = Math.min(15, Math.max(1, parseInt(document.getElementById(`${division}-rounds`)?.value || '2', 10)));
-            divCfg.qualifyPerGroup = Math.min(8, Math.max(1, parseInt(document.getElementById(`${division}-qualify`)?.value || '2', 10)));
+            divCfg.groupsCount = parseOptionalInt(document.getElementById(`${division}-groups-count`)?.value, 1);
+            divCfg.format = document.getElementById(`${division}-format`)?.value || null;
+            divCfg.rounds = parseOptionalInt(document.getElementById(`${division}-rounds`)?.value, 1);
+            divCfg.qualifyPerGroup = parseOptionalInt(document.getElementById(`${division}-qualify`)?.value, 1);
+            divCfg.playTimeMinutes = parseOptionalInt(document.getElementById(`${division}-play-time`)?.value, 1);
+            state.settings.configured = true;
 
             const teams = division === 'boys' ? state.boysTeams : state.girlsTeams;
-            if (divCfg.groupsCount !== prevGroups) {
+            if (divCfg.groupsCount && divCfg.groupsCount !== prevGroups) {
                 const groups = getGroupCodes(division);
                 teams.forEach((t, idx) => {
                     t.group = groups[idx % groups.length];
@@ -2017,7 +2086,7 @@
                 regenerateDivisionFixtures(division, false);
                 showToast(`${division === 'boys' ? 'Boys' : 'Girls'} draw updated`);
             } else {
-                showToast('Qualification updated');
+                showToast('Division rules updated');
             }
 
             saveState();
@@ -2030,6 +2099,11 @@
             const groupSel = document.getElementById(`add-${division}-team-group`);
             const name = input?.value.trim();
             if (!name) return;
+
+            if (!state.settings[division].groupsCount) {
+                state.settings[division].groupsCount = 1;
+            }
+            state.settings.configured = true;
 
             const list = division === 'boys' ? state.boysTeams : state.girlsTeams;
             const group = groupSel && !groupSel.classList.contains('hidden') ? groupSel.value : 'G1';
@@ -2202,17 +2276,24 @@
             const groups = getGroupCodes(division);
             const matches = [];
 
-            groups.forEach(g => {
-                let ids = teams.filter(t => t.group === g).map(t => t.id);
-                if (shuffleTeams) ids = shuffleArray(ids);
-                matches.push(...generateFixtures(ids, division, g, divCfg.format, divCfg.rounds));
-            });
+            if (groups.length > 0 && divCfg.format && divCfg.rounds) {
+                groups.forEach(g => {
+                    let ids = teams.filter(t => t.group === g).map(t => t.id);
+                    if (shuffleTeams) ids = shuffleArray(ids);
+                    matches.push(...generateFixtures(ids, division, g, divCfg.format, divCfg.rounds));
+                });
+            }
 
             if (division === 'boys') state.boysMatches = matches;
             else state.girlsMatches = matches;
         }
 
         function shuffleAndRedraw(division) {
+            const divCfg = state.settings[division];
+            if (!divCfg.groupsCount || !divCfg.format || !divCfg.rounds) {
+                showToast('Set Groups, Draw Format, and Rounds first', 'error');
+                return;
+            }
             regenerateDivisionFixtures(division, true);
             showToast(`${division === 'boys' ? 'Boys' : 'Girls'} draw redrawn`);
             saveState();
@@ -2222,6 +2303,10 @@
         function randomizeDivisionGroups(division) {
             const teams = division === 'boys' ? state.boysTeams : state.girlsTeams;
             const groups = getGroupCodes(division);
+            if (groups.length === 0) {
+                showToast('Set number of Groups first', 'error');
+                return;
+            }
             const shuffled = shuffleArray([...teams]);
             shuffled.forEach((t, idx) => {
                 t.group = groups[idx % groups.length];

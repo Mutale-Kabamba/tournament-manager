@@ -57,30 +57,33 @@ class Tournament extends Model
     }
 
     /**
-     * Default tournament settings for play time, rounds, groups, and points.
+     * Default unconfigured tournament settings so each tournament defines its own custom rules.
      */
     public static function defaultSettings(): array
     {
         return [
+            'configured' => false,
             'title' => 'Play it Forward — Tiyende Pamodzi Tournament',
-            'startTime' => '09:00',
-            'playTimeMinutes' => 15,
-            'breakTimeMinutes' => 5,
-            'pitches' => 1,
+            'startTime' => null,
+            'playTimeMinutes' => null,
+            'breakTimeMinutes' => null,
+            'pitches' => null,
             'pointsWin' => 3,
             'pointsDraw' => 1,
             'pointsLoss' => 0,
             'boys' => [
-                'groupsCount' => 2,
-                'format' => 'games_per_team',
-                'rounds' => 2,
-                'qualifyPerGroup' => 2,
+                'groupsCount' => null,
+                'format' => null,
+                'rounds' => null,
+                'qualifyPerGroup' => null,
+                'playTimeMinutes' => null,
             ],
             'girls' => [
-                'groupsCount' => 1,
-                'format' => 'games_per_team',
-                'rounds' => 2,
-                'qualifyPerGroup' => 4,
+                'groupsCount' => null,
+                'format' => null,
+                'rounds' => null,
+                'qualifyPerGroup' => null,
+                'playTimeMinutes' => null,
             ],
         ];
     }
